@@ -62,7 +62,7 @@ export default function PrivacyPolicy() {
       number: 7,
       title: "Analytics and Session Recording",
       content:
-        "Our website uses Microsoft Clarity to understand how visitors interact with our pages. Clarity collects interaction data, such as clicks, scrolls, page visits, browser/device specifications, and approximate usage behavior. We use this information to improve our website, user experience, and product pages. These cookies are set and data is collected only after you have given consent in the cookie banner. We do not use Microsoft Clarity to collect personally identifying information or sensitive medical data.",
+        "Our general website pages use Microsoft Clarity to understand how visitors interact with our pages. Clarity collects interaction data, such as clicks, scrolls, page visits, browser/device specifications, and approximate usage behavior after you have given consent in the cookie banner. We do not load Microsoft Clarity or session recording on our financial calculator routes (/tools/payday-balance/ and /research/cash-timing/). On the Payday Balance Calculator (/tools/payday-balance/), all financial figures are processed locally in your browser and are never transmitted to us or any analytics provider. With your separate opt-in permission on that page, we send a random browser UUID, event timestamp, and broad traffic source label to PostHog Cloud EU (with client IP discard enabled, GeoIP disabled, and person profiles disabled). Direct HTTPS requests still expose ordinary network connection metadata such as IP addresses in transit. Usage events are kept in PostHog EU for three months. Older events are removed during monthly cleanup, so some may remain for about one additional month. The optional browser identifier expires separately after 90 days. Stopping usage measurement or clearing browser storage removes the local identifier immediately and stops new events, but does not automatically delete previously received server events; you may copy your usage reference (browser UUID) before closing the tab and email contact@kf-software.com to request deletion.",
     },
   ];
 
@@ -80,7 +80,7 @@ export default function PrivacyPolicy() {
                   <h1 className="text-4xl font-extrabold text-ink leading-tight mb-3 sm:text-5xl">
                     Privacy Policy
                   </h1>
-                  <p className="text-sm text-ink-muted mb-8 font-medium">Last updated 21.01.2026</p>
+                  <p className="text-sm text-ink-muted mb-8 font-medium">Last updated 18.11.2026</p>
 
                     <p className="text-[17px] leading-relaxed text-ink mb-10 pb-6 border-b border-border">
                       This Privacy Policy explains how KYRYL FROSYNIAK Solutions processes personal data in connection with its applications and services.

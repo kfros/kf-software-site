@@ -342,14 +342,15 @@ export function PaydayBalanceCalculatorClient() {
           <p>
             Optional usage measurement helps us see which links bring visitors
             and whether the same browser uses the calculator again. With your
-            permission, we send a random browser ID (stored locally for up to 90
-            days), event time, and a broad source label to{" "}
-            <strong>PostHog Cloud EU</strong> (with client IP discard enabled,
-            GeoIP disabled, and person profiles disabled). Direct HTTPS requests
-            still expose standard network connection metadata such as your IP
-            address to hosting and the analytics endpoint in transit. Event
-            retention in PostHog EU is configured for a target of 90 days
-            (subject to the project plan and provider cleanup schedule).
+            permission, we send a random browser ID, event time, and a broad
+            source label to <strong>PostHog Cloud EU</strong> (with client IP
+            discard enabled, GeoIP disabled, and person profiles disabled).
+            Direct HTTPS requests still expose standard network connection
+            metadata such as your IP address to hosting and the analytics
+            endpoint in transit. Usage events are kept in PostHog EU for three
+            months. Older events are removed during monthly cleanup, so some may
+            remain for about one additional month. The optional browser
+            identifier expires separately after 90 days.
           </p>
         </div>
         <p className="privacy-status" id="privacy-status-text" />
@@ -369,6 +370,13 @@ export function PaydayBalanceCalculatorClient() {
         <div className="toolbar">
           <button
             type="button"
+            className="btn btn-primary btn-small"
+            id="allow-metrics-settings-btn"
+          >
+            Allow usage measurement
+          </button>
+          <button
+            type="button"
             className="btn btn-small"
             id="stop-metrics-btn"
           >
@@ -376,11 +384,12 @@ export function PaydayBalanceCalculatorClient() {
           </button>
         </div>
         <p className="field-hint" style={{ marginTop: "0.5rem" }}>
-          Stopping usage measurement immediately deletes your local tracking ID
-          and stops new events, but does not automatically erase events already
-          received by PostHog EU. To request deletion of previously received
-          events, copy your usage reference above before closing this tab and
-          contact us via our <a href="/privacy-policy/">Privacy Policy</a>.
+          Stopping usage measurement or clearing browser storage immediately
+          deletes your local tracking ID and stops new events, but does not
+          automatically erase events already received by PostHog EU. To request
+          deletion of previously received events, copy your usage reference
+          above before closing this tab and contact us via our{" "}
+          <a href="/privacy-policy/">Privacy Policy</a>.
         </p>
         <p
           className="privacy-status"

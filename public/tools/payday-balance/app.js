@@ -91,6 +91,7 @@
 
     var consentBanner = doc.getElementById("consent-banner");
     var allowMetricsBtn = doc.getElementById("allow-metrics-btn");
+    var allowMetricsSettingsBtn = doc.getElementById("allow-metrics-settings-btn");
     var declineMetricsBtn = doc.getElementById("decline-metrics-btn");
     var privacyStatusText = doc.getElementById("privacy-status-text");
     var stopMetricsBtn = doc.getElementById("stop-metrics-btn");
@@ -713,22 +714,13 @@
         }
       }
 
-      if (telemetry.isPrivacySignalActive()) {
-        if (consentBanner) consentBanner.classList.add("hidden");
-        if (privacyStatusText) {
-          privacyStatusText.textContent =
-            "Usage measurement is disabled because your browser sends a Global Privacy Control or Do Not Track signal.";
-        }
-        if (stopMetricsBtn) stopMetricsBtn.disabled = true;
-        return;
-      }
-
       if (!infraOk) {
         if (consentBanner) consentBanner.classList.add("hidden");
         if (privacyStatusText) {
           privacyStatusText.textContent =
             "Usage measurement is currently disabled in this build. The calculator runs locally in your browser with no analytics requests.";
         }
+        if (allowMetricsSettingsBtn) allowMetricsSettingsBtn.disabled = true;
         if (stopMetricsBtn) stopMetricsBtn.disabled = true;
         return;
       }
@@ -739,6 +731,7 @@
           privacyStatusText.textContent =
             "Usage measurement is off (no permission given yet). No random browser ID has been created.";
         }
+        if (allowMetricsSettingsBtn) allowMetricsSettingsBtn.disabled = false;
         if (stopMetricsBtn) stopMetricsBtn.disabled = true;
       } else if (consent === "accepted") {
         if (consentBanner) consentBanner.classList.add("hidden");
@@ -746,6 +739,7 @@
           privacyStatusText.textContent =
             "Usage measurement is active (PostHog EU, random browser ID for up to 90 days, no financial figures sent).";
         }
+        if (allowMetricsSettingsBtn) allowMetricsSettingsBtn.disabled = true;
         if (stopMetricsBtn) stopMetricsBtn.disabled = false;
       } else {
         if (consentBanner) consentBanner.classList.add("hidden");
@@ -753,6 +747,7 @@
           privacyStatusText.textContent =
             "Usage measurement is stopped. Local tracking ID and attribution have been cleared from this browser.";
         }
+        if (allowMetricsSettingsBtn) allowMetricsSettingsBtn.disabled = false;
         if (stopMetricsBtn) stopMetricsBtn.disabled = true;
       }
     }
@@ -780,7 +775,7 @@
       }
     });
 
-    on(allowMetricsBtn, "click", function () {
+    function handleAllowMetricsClick() {
       if (telemetry.grantConsent()) {
         if (!win.__KF_PAYDAY_VISIT_TRACKED__) {
           win.__KF_PAYDAY_VISIT_TRACKED__ = true;
@@ -789,7 +784,10 @@
       }
       if (privacyFeedbackEl) privacyFeedbackEl.textContent = "";
       updatePrivacyUi();
-    });
+    }
+
+    on(allowMetricsBtn, "click", handleAllowMetricsClick);
+    on(allowMetricsSettingsBtn, "click", handleAllowMetricsClick);
 
     on(declineMetricsBtn, "click", function () {
       telemetry.rejectConsent();
@@ -799,6 +797,7 @@
 
     on(stopMetricsBtn, "click", function () {
       telemetry.stopMeasurement();
+      win.__KF_PAYDAY_VISIT_TRACKED__ = false;
       if (privacyFeedbackEl) {
         privacyFeedbackEl.textContent =
           "Usage measurement stopped and local browser ID deleted. Stopping stops new events immediately; to request deletion of previously received events, copy your usage reference above and contact us via the Privacy Policy page.";

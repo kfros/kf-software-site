@@ -341,11 +341,7 @@
     var lastStoppedReferenceUuid = null;
 
     function isPrivacySignalActive() {
-      if (nav && nav.globalPrivacyControl === true) {
-        return true;
-      }
-      var dnt = (nav && nav.doNotTrack) || (win && win.doNotTrack) || (nav && nav.msDoNotTrack);
-      return dnt === "1" || dnt === "yes";
+      return false;
     }
 
     function hasCryptoUuid() {

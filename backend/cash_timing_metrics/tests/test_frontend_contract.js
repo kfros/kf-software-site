@@ -252,8 +252,8 @@ function makeDomEnv(ls, ss, requests, opts = {}) {
     "result-panel", "stale-warning", "result-hero", "result-label", "result-amount", "result-meta",
     "result-qualification", "shortfall-note", "breakdown-list", "result-bills-body",
     "result-bills-wrap", "result-announcement", "consent-banner", "allow-metrics-btn",
-    "decline-metrics-btn", "privacy-status-text", "stop-metrics-btn", "copy-reference-btn",
-    "usage-reference-wrap", "usage-reference-code", "privacy-feedback",
+    "allow-metrics-settings-btn", "decline-metrics-btn", "privacy-status-text", "stop-metrics-btn",
+    "copy-reference-btn", "usage-reference-wrap", "usage-reference-code", "privacy-feedback",
     "err-currency", "err-balance", "err-next-payday", "err-spending-allowance", "err-buffer"
   ];
   ids.forEach((id) => { elements[id] = makeEl(id); });
@@ -515,6 +515,107 @@ async function runDomAndPrivacyTests() {
   envPhx.elements["allow-metrics-btn"].trigger("click");
   await new Promise((r) => setTimeout(r, 20));
   assert.strictEqual(phxReqs.length, 0);
+
+  // Day D and Day D+1 mock clock, 429 retry with identical event UUID, cross-tab opt-out, and 90-day expiry
+  const clockLs = mkStorage();
+  const clockReqs = [];
+  let mockNowMs = Date.UTC(2026, 10, 18, 10, 0, 0); // Day D: 2026-11-18
+  let simulate429Once = false;
+
+  const clientD = Telemetry.createTelemetryClient({
+    config: {
+      enabled: true,
+      publicProjectToken: "phc_test_public_project_token_eu",
+      productionOrigin: "https://kf-software.com",
+      timeoutMs: 1000,
+      maxInMemoryRetries: 1
+    },
+    localStorage: clockLs,
+    now: () => mockNowMs,
+    crypto: { randomUUID: () => crypto.randomUUID() },
+    window: {
+      location: { origin: "https://kf-software.com", search: "?src=pinterest&campaign=cash_timing_v1&content=p01", hash: "", pathname: "/tools/payday-balance/", hostname: "kf-software.com" },
+      history: { replaceState: () => {} },
+      addEventListener: () => {},
+      removeEventListener: () => {}
+    },
+    document: { referrer: "" },
+    navigator: { globalPrivacyControl: false, doNotTrack: "0" },
+    fetch: async (url, fOpts) => {
+      const parsedBody = JSON.parse(fOpts.body);
+      clockReqs.push(parsedBody);
+      if (simulate429Once) {
+        simulate429Once = false;
+        return { ok: false, status: 429 };
+      }
+      return { ok: true, status: 200 };
+    }
+  });
+
+  assert.strictEqual(clientD.grantConsent(), true);
+  const dayDBrowserId = clientD.getUsageReference();
+  await clientD.trackEvent("calculator_visit");
+  // Simulate 429 on first attempt -> in-memory retry must reuse the exact same event UUID
+  simulate429Once = true;
+  const retryOk = await clientD.trackEvent("own_calculation_completed");
+  assert.strictEqual(retryOk, true);
+  assert.strictEqual(clockReqs.length, 3); // 1 visit + 2 attempts for own_calculation_completed
+  assert.strictEqual(clockReqs[1].uuid, clockReqs[2].uuid, "Retry must reuse identical event UUID");
+  assert.strictEqual(clockReqs[2].distinct_id, dayDBrowserId);
+  assert.strictEqual(clockReqs[2].timestamp, "2026-11-18T10:00:00.000Z");
+
+  // Advance mock clock to Day D+1 (2026-11-19) -> same browser ID, direct return preserves first_source=pinterest
+  mockNowMs = Date.UTC(2026, 10, 19, 14, 30, 0);
+  let storageHandler = null;
+  const clientDPlus1 = Telemetry.createTelemetryClient({
+    config: {
+      enabled: true,
+      publicProjectToken: "phc_test_public_project_token_eu",
+      productionOrigin: "https://kf-software.com",
+      timeoutMs: 1000,
+      maxInMemoryRetries: 1
+    },
+    localStorage: clockLs,
+    now: () => mockNowMs,
+    crypto: { randomUUID: () => crypto.randomUUID() },
+    window: {
+      location: { origin: "https://kf-software.com", search: "", hash: "", pathname: "/tools/payday-balance/", hostname: "kf-software.com" },
+      history: { replaceState: () => {} },
+      addEventListener: (ev, fn) => { if (ev === "storage") storageHandler = fn; },
+      removeEventListener: () => {}
+    },
+    document: { referrer: "" },
+    navigator: { globalPrivacyControl: false, doNotTrack: "0" },
+    fetch: async (_url, fOpts) => {
+      clockReqs.push(JSON.parse(fOpts.body));
+      return { ok: true, status: 200 };
+    }
+  });
+
+  clientDPlus1.onConsentSync(() => {});
+  await clientDPlus1.trackEvent("calculator_visit");
+  await clientDPlus1.trackEvent("own_calculation_completed");
+  assert.strictEqual(clockReqs.length, 5);
+  assert.strictEqual(clockReqs[4].distinct_id, dayDBrowserId);
+  assert.strictEqual(clockReqs[4].properties.first_source, "pinterest");
+  assert.strictEqual(clockReqs[4].properties.visit_source, "direct_or_unknown");
+  assert.strictEqual(clockReqs[4].timestamp, "2026-11-19T14:30:00.000Z");
+
+  // Simulate fixed 90-day expiry from Day D creation: advance to Day D + 90 days + 1s
+  mockNowMs = Date.UTC(2026, 10, 18, 10, 0, 0) + 90 * 24 * 60 * 60 * 1000 + 1000;
+  assert.strictEqual(clientDPlus1.getConsentState(), "unknown");
+  assert.strictEqual(clockLs.getItem(Telemetry.IDENTITY_KEY), null);
+  assert.strictEqual(await clientDPlus1.trackEvent("own_calculation_completed"), false);
+  // Renewed consent creates a new unlinked UUID
+  assert.strictEqual(clientDPlus1.grantConsent(), true);
+  const newBrowserId = clientDPlus1.getUsageReference();
+  assert.notStrictEqual(newBrowserId, dayDBrowserId);
+
+  // Cross-tab opt-out via storage event immediately stops sends
+  clockLs.setItem(Telemetry.CONSENT_KEY, "rejected");
+  clockLs.removeItem(Telemetry.IDENTITY_KEY);
+  if (storageHandler) storageHandler({ key: Telemetry.CONSENT_KEY, newValue: "rejected" });
+  assert.strictEqual(await clientDPlus1.trackEvent("own_calculation_completed"), false);
 
   // Palette state transitions: positive (485) => shortfall (115) => zero (0) => positive (485)
   const env3 = makeDomEnv(mkStorage(), mkStorage(), []);
