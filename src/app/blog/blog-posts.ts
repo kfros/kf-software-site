@@ -106,7 +106,7 @@ const rawArticles: ArticleRecord[] = [
     track: "chillpup-guides",
     status: "published",
     datePublished: "2026-07-06",
-    dateModified: "2026-07-06",
+    dateModified: "2026-11-24",
     authorKind: "organization",
     authorName: "KF Software",
     tags: ["Dog Anxiety", "Walk Fear", "Confidence Reset"],

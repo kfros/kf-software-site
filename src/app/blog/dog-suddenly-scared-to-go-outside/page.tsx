@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import {
   AlertTriangle,
+  ArrowLeft,
   CheckCircle2,
   Compass,
+  ExternalLink,
   Footprints,
   ShieldAlert,
-  ArrowLeft,
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -18,27 +19,100 @@ import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../../store-links";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { ArticlePhoto } from "@/components/chillpup/ArticlePhoto";
 
+const ARTICLE_TITLE = "Why Is My Dog Suddenly Scared to Go Outside?";
+const ARTICLE_DESCRIPTION =
+  "Dog suddenly scared to go outside? Learn what changes to check, when to contact your vet, and how to approach the next walk without forcing your dog.";
+const ARTICLE_URL =
+  "https://kf-software.com/blog/dog-suddenly-scared-to-go-outside/";
+const DATE_PUBLISHED = "2026-07-06";
+const DATE_MODIFIED = "2026-11-24";
+
 export const metadata: Metadata = {
-  title: "Why Is My Dog Suddenly Scared to Go Outside?",
-  description:
-    "If your dog suddenly refuses to go outside, learn what to check first, what not to do, and how to start with a smaller outdoor step.",
+  title: ARTICLE_TITLE,
+  description: ARTICLE_DESCRIPTION,
   alternates: {
-    canonical: "https://kf-software.com/blog/dog-suddenly-scared-to-go-outside/",
+    canonical: ARTICLE_URL,
   },
   openGraph: {
-    title: "Why Is My Dog Suddenly Scared to Go Outside?",
-    description:
-      "A practical ChillPup guide for dogs who freeze at the door, refuse walks, or turn back from familiar outdoor places.",
-    url: "https://kf-software.com/blog/dog-suddenly-scared-to-go-outside/",
+    title: ARTICLE_TITLE,
+    description: ARTICLE_DESCRIPTION,
+    url: ARTICLE_URL,
     type: "article",
   },
   twitter: {
     card: "summary",
-    title: "Why Is My Dog Suddenly Scared to Go Outside?",
-    description:
-      "If your dog suddenly refuses to go outside, learn what to check first, what not to do, and how to start with a smaller outdoor step.",
+    title: ARTICLE_TITLE,
+    description: ARTICLE_DESCRIPTION,
   },
 };
+
+const SOURCES = {
+  merckDiag: {
+    id: "source-merck-diag",
+    title: "Diagnosing Behavior Problems in Dogs",
+    org: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/behavior-of-dogs/diagnosing-behavior-problems-in-dogs",
+    note: "Ruling out medical causes, recording behavioral history and video, avoiding triggers early, and finding qualified behavior help.",
+  },
+  merckMod: {
+    id: "source-merck-mod",
+    title: "Behavior Modification in Dogs",
+    org: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/behavior-of-dogs/behavior-modification-in-dogs",
+    note: "Gradual desensitization and counterconditioning, risks of flooding and punishment, and criteria for choosing a humane trainer.",
+  },
+  avsab: {
+    id: "source-avsab",
+    title: "Position Statement on Humane Dog Training (2021)",
+    org: "American Veterinary Society of Animal Behavior (AVSAB)",
+    url: "https://avsab.org/wp-content/uploads/2021/08/AVSAB-Humane-Dog-Training-Position-Statement-2021.pdf",
+    note: "Evidence against force, leash corrections, punishment, and flooding; letting the dog opt out; veterinary evaluation for fear and anxiety.",
+  },
+  mills2020: {
+    id: "source-mills-2020",
+    title: "Pain and Problem Behavior in Cats and Dogs (Mills et al., 2020)",
+    org: "Animals (via PubMed Central)",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7071134/",
+    note: "Clinical review showing underlying musculoskeletal, gastrointestinal, or skin pain frequently contributes to behavioral problems.",
+  },
+  fagundes2018: {
+    id: "source-fagundes-2018",
+    title:
+      "Noise Sensitivities in Dogs: An Exploration of Signs in Dogs with and without Musculoskeletal Pain (Lopes Fagundes et al., 2018)",
+    org: "Frontiers in Veterinary Science (via PubMed Central)",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5816950/",
+    note: "Case analysis linking musculoskeletal pain with later-onset noise sensitivity and broader avoidance of associated environments.",
+  },
+  cornellPain: {
+    id: "source-cornell-pain",
+    title: "Recognizing Pain in Dogs",
+    org: "Cornell University College of Veterinary Medicine, Riney Canine Health Center",
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/recognizing-pain-dogs",
+    note: "Physical and behavioral signs of acute or chronic pain and the value of home notes or videos for veterinary exams.",
+  },
+  cornellCds: {
+    id: "source-cornell-cds",
+    title: "Cognitive Dysfunction Syndrome",
+    org: "Cornell University College of Veterinary Medicine, Riney Canine Health Center",
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/cognitive-dysfunction-syndrome",
+    note: "Age-related disorientation, new anxieties, house-soiling, and checking for overlapping pain or vision and hearing loss in senior dogs.",
+  },
+  cornellAnxiety: {
+    id: "source-cornell-anxiety",
+    title: "Anxious Behavior: How to Help Your Dog Cope With Unsettling Situations",
+    org: "Cornell University College of Veterinary Medicine, Riney Canine Health Center",
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/anxious-behavior-how-help-your-dog-cope-unsettling-situations",
+    note: "Visible signs of canine anxiety, sound sensitivity triggers, predictable routines, and planning calm exit strategies on walks.",
+  },
+} as const;
+
+const sectionNavItems = [
+  { href: "#health-safety", label: "Health and safety checks" },
+  { href: "#why-outside", label: "Possible reasons" },
+  { href: "#what-not-to-do", label: "What not to do" },
+  { href: "#start-smaller", label: "How to approach the next outing" },
+  { href: "#professional-help", label: "When to get professional help" },
+];
 
 const urgentSigns = [
   "Your dog cannot urinate or strains without passing anything.",
@@ -48,90 +122,155 @@ const urgentSigns = [
 ];
 
 const vetDiscussionSigns = [
-  "The refusal started completely overnight without an obvious trigger.",
-  "Your dog limps, stiffens, yelps, or actively resists moving their limbs.",
+  "The refusal started abruptly without an obvious external trigger.",
+  "Your dog limps, stiffens, yelps, hesitates on stairs, or resists moving their limbs.",
   "An older dog seems confused, disoriented, or unsure of where they are in familiar environments.",
   "Your dog has started having repeated potty accidents indoors for no clear reason.",
 ];
 
-const avoidanceReasons = [
+interface AvoidanceReason {
+  title: string;
+  text: string;
+  href?: string;
+  linkLabel?: string;
+  citation?: {
+    label: string;
+    url: string;
+  };
+}
+
+const avoidanceReasons: AvoidanceReason[] = [
   {
-    title: "A recent scary event",
-    text: "A sudden car backfire, a loose dog charging the fence, or a loud construction bang can cause a dog to associate that specific street or exit with discomfort.",
+    title: "A recent frightening event or noise",
+    text: "A sudden car backfire, fireworks, a loose dog charging a fence, or construction noise can make a dog associate that specific street or exit with distress. Because later-onset noise sensitivity and place avoidance can also overlap with musculoskeletal pain, a vet check is still worthwhile if the reaction seems unusually intense or sudden.",
+    citation: {
+      label: "Lopes Fagundes et al., 2018",
+      url: SOURCES.fagundes2018.url,
+    },
   },
   {
-    title: "Night-time changes",
-    text: "Headlights, shifting shadows from streetlamps, or reduced visibility can turn a normal route into a struggle.",
+    title: "Night-time and lighting changes",
+    text: "Headlights, shifting shadows from streetlamps, or reduced visibility can make a familiar route feel harder to read—especially if a dog’s vision is also changing.",
     href: "/blog/dog-suddenly-scared-of-night-walks/",
     linkLabel: "Dog Scared of Night Walks? Gentle Ways to Make Evening Walks Easier",
   },
   {
-    title: "Weather elements",
-    text: "Blowing wind, heavy rain, cold pavement, or wet grass can make a dog completely skip their usual spots.",
+    title: "Weather and surface conditions",
+    text: "Gusty wind, heavy rain, thunder, cold pavement, or wet grass can make some dogs avoid their usual outdoor potty spots.",
     href: "/blog/dog-refuses-to-pee-outside-after-thunder-or-rain/",
     linkLabel: "Dog Refuses to Pee Outside After Thunder or Rain",
   },
   {
-    title: "Sensory shifts in older dogs",
-    text: "As sight or hearing declines, sudden changes in outdoor lighting or unexpected sounds from garbage trucks can cause them to freeze.",
+    title: "Sensory or cognitive shifts in older dogs",
+    text: "Age-related vision or hearing loss and canine cognitive dysfunction can leave senior dogs disoriented, more easily startled by everyday traffic or shadows, or newly anxious in familiar places.",
+    citation: {
+      label: "Cornell Riney Canine Health Center",
+      url: SOURCES.cornellCds.url,
+    },
   },
   {
-    title: "Accumulated pressure",
-    text: "If a dog hesitates once and is repeatedly forced or dragged along the same path, the tension on the leash makes them expect another difficult experience.",
+    title: "Repeated conflict at the door",
+    text: "If a dog hesitates and is repeatedly pulled, scolded, or forced past what they can handle, going out the door can become associated with discomfort and stress rather than safety.",
+    citation: {
+      label: "AVSAB Humane Dog Training",
+      url: SOURCES.avsab.url,
+    },
   },
 ];
 
-const avoidItems = [
+interface AvoidItem {
+  title: string;
+  text: string;
+  citation?: {
+    label: string;
+    url: string;
+  };
+}
+
+const avoidItems: AvoidItem[] = [
   {
-    title: "Do not drag or pull them forward",
-    text: "Forcing a dog through fear teaches them that the door leads to a struggle, which worsens the refusal tomorrow.",
+    title: "Do not drag, pull, or force them through fear",
+    text: "Using physical force or forced exposure (flooding) can heighten fear, stress, and avoidance rather than building confidence. Veterinary behavior guidelines advise against flooding and physical force because fearful dogs need to feel safe and able to opt out.",
+    citation: {
+      label: "AVSAB Position Statement",
+      url: SOURCES.avsab.url,
+    },
   },
   {
     title: "Do not punish or scold",
-    text: "Saying no or showing frustration when they freeze does not make the sidewalk feel safer.",
+    text: "Yelling, reprimanding, or using harsh leash corrections when a dog freezes does not make the outdoors feel safer and is linked with higher stress, avoidance, and defensive aggression.",
+    citation: {
+      label: "Merck Veterinary Manual",
+      url: SOURCES.merckMod.url,
+    },
   },
   {
-    title: "Do not force the full walk",
-    text: "Trying to complete a two-mile loop when your dog plants their feet at the driveway creates unnecessary conflict.",
+    title: "Do not insist on the full usual walk",
+    text: "Pushing to finish a normal loop when your dog plants their feet at the driveway keeps them above their comfort level and adds unnecessary pressure.",
   },
   {
-    title: "Do not keep repeating the same failed route",
-    text: "If your dog stops at the exact same corner every day, stop walking toward that corner for now.",
+    title: "Do not keep repeating the exact same overwhelming route",
+    text: "Temporarily avoiding the corner, street, or trigger that consistently provokes panic is a recommended early management step while you reassess or seek help.",
+    citation: {
+      label: "Merck Veterinary Manual",
+      url: SOURCES.merckDiag.url,
+    },
   },
   {
-    title: "Do not ignore physical red flags",
-    text: "Never assume a dog is just being stubborn if they show signs of pain or structural stiffness.",
+    title: "Do not dismiss physical red flags as stubbornness",
+    text: "Pain and illness frequently show up first as behavioral avoidance or reluctance to move, so check for physical discomfort instead of assuming defiance.",
+    citation: {
+      label: "Mills et al., 2020",
+      url: SOURCES.mills2020.url,
+    },
   },
 ];
 
-const smallerSteps = [
+interface SmallerStep {
+  title: string;
+  text: string;
+  citation?: {
+    label: string;
+    url: string;
+  };
+}
+
+const smallerSteps: SmallerStep[] = [
   {
     title: "Start at the doorway or driveway",
-    text: "If your dog stops at the threshold, just stand there with a loose leash for two minutes. Let them look outside, then turn back inside calmly.",
+    text: "If your dog stops at the threshold, pause briefly where they still look comfortable instead of pulling them farther. Let them observe outside at their own pace, then return indoors calmly before distress builds.",
   },
   {
     title: "Use the easiest familiar exit",
-    text: "If the front door faces a busy street where a loud truck recently passed, try using a quiet side door or a back gate.",
+    text: "If the front door opens onto a busy street where a startling event happened, try a quieter side door, yard, or back exit for brief potty trips.",
   },
   {
-    title: "Choose a calm time of day",
-    text: "Schedule short steps outside during low-traffic hours when delivery trucks, school buses, and lawnmowers are absent.",
+    title: "Choose a calmer time of day",
+    text: "When possible, schedule short outings during quieter hours with less traffic, delivery noise, or neighborhood activity.",
   },
   {
     title: "Keep the leash loose",
-    text: "A tight leash signals to your dog that you are tense, which prompts them to scan the street for danger.",
+    text: "Avoid steady pulling or holding your dog on a tight line. Leash tension adds physical pressure and restricts movement, which can make an already uneasy dog feel trapped or less able to move away from something unsettling.",
   },
   {
-    title: "Let them look and sniff",
-    text: "If they want to stand still and watch a leaf blow or sniff a single patch of grass for three minutes, let them do it without rushing.",
+    title: "Let them look and sniff without rushing",
+    text: "If your dog wants to pause, watch the street from a safe spot, or sniff a familiar patch of grass, give them unhurried time rather than urging them onward.",
   },
   {
-    title: "Turn back before they panic",
-    text: "If you notice their ears pin back or their tail tuck, turn around willingly before they pull you back toward the house.",
+    title: "Turn back before distress escalates",
+    text: "Watch for early stress cues such as flattened ears, lip licking, trembling, panting, or a tucked posture, and let your dog head back inside willingly before panic takes over.",
+    citation: {
+      label: "Cornell Riney Canine Health Center",
+      url: SOURCES.cornellAnxiety.url,
+    },
   },
   {
-    title: "Track what changed",
-    text: "Note down the exact spots where they hesitate, the time of day, and the weather so you can spot patterns.",
+    title: "Note what changed",
+    text: "Jot down where your dog hesitates, the time of day, weather, nearby noises, and any stiffness—or record a short phone video—so you can spot patterns and share clear observations with your veterinarian.",
+    citation: {
+      label: "Merck Veterinary Manual",
+      url: SOURCES.merckDiag.url,
+    },
   },
 ];
 
@@ -171,46 +310,73 @@ const routineRows = [
   },
 ];
 
-export default function OutdoorConfidenceResetArticle() {
-  const faqs = [
-    {
-      question: "Why did my dog suddenly become scared to go outside?",
-      answer: "Sudden changes are usually triggered by a recent negative experience, such as a loud noise or an encounter with a loose dog, sudden changes in health or vision, uncomfortable weather, or owner tension on the leash."
-    },
-    {
-      question: "Should I force my dog to walk if they refuse?",
-      answer: "No. Forcing or dragging your dog past their comfort zone typically increases their avoidance. It is much more effective to keep trips incredibly short and let them turn back before they get overwhelmed."
-    },
-    {
-      question: "Could sudden outdoor fear be medical?",
-      answer: "Yes. Conditions that cause physical pain, sudden vision loss, hearing changes, or cognitive changes in senior dogs can cause them to feel insecure outdoors. Have your veterinarian check them over first."
-    },
-    {
-      question: "What if my dog only refuses at night?",
-      answer: "This is common due to reduced visibility, moving shadows from streetlights, or pedestrians appearing suddenly. Stick to brightly lit, highly familiar paths and shorten the route."
-    },
-    {
-      question: "What if this started after fireworks?",
-      answer: "Loud, unpredictable sounds can make the next outdoor attempt feel unsafe to the dog. Focus on indoor comfort first, and keep your initial outdoor trips limited to very quick potty breaks close to the door using the Post-Fireworks Walk Rebuild routine."
-    },
-    {
-      question: "Which ChillPup routine should I use?",
-      answer: "If the refusal is general and happens during the day, start with the Outdoor Confidence Reset. If it is tied to specific triggers like storms, darkness, or fireworks, use the dedicated specialized routine listed in the routing table above."
-    }
-  ];
+const faqs = [
+  {
+    question: "Why did my dog suddenly become scared to go outside?",
+    answer:
+      "Several factors can contribute to a sudden refusal to go outside, including underlying pain or illness, sensory or cognitive changes in older dogs, a recent startling event such as loud noise or an encounter with another dog, or uncomfortable weather and lighting conditions. Because medical issues and fear can look similar, a veterinary check is a sensible first step when the change is abrupt or unexplained.",
+  },
+  {
+    question: "Should I force my dog to walk if they refuse?",
+    answer:
+      "No. Veterinary behavior guidelines advise against dragging, scolding, or forcing a fearful dog past what they can handle (flooding), as force and punishment can increase fear, stress, and avoidance. Starting with brief, low-pressure outings and letting your dog retreat before distress escalates is safer.",
+  },
+  {
+    question: "Could sudden outdoor fear be medical?",
+    answer:
+      "Yes. Veterinary literature notes that physical pain, illness, vision or hearing changes, and age-related cognitive changes can contribute to sudden fear, hesitation, or avoidance. A veterinarian can examine your dog to rule out underlying medical causes before you treat the issue as purely behavioral.",
+  },
+  {
+    question: "What if my dog only refuses at night?",
+    answer:
+      "Some dogs hesitate only after dark when visibility drops, shadows shift, or unfamiliar sounds and headlights feel harder to read—and changes in eyesight can also make low light more difficult. Keeping evening potty trips brief on familiar, well-lit ground and having your veterinarian check vision if the change is new can help.",
+  },
+  {
+    question: "What if this started after fireworks?",
+    answer:
+      "Sudden, loud sounds like fireworks can trigger lasting sound sensitivity or cause dogs to avoid places they associate with the noise. Focus on a quiet, secure indoor space first, keep early outdoor trips limited to brief potty breaks close to home, and consult your veterinarian if distress is severe or persistent. If your dog is otherwise well, ChillPup’s Post-Fireworks Walk Rebuild routine offers an optional step-by-step structure for gradual outdoor trips.",
+  },
+  {
+    question: "Which ChillPup routine should I use?",
+    answer:
+      "ChillPup is an optional owner-guided tool, not a veterinary or diagnostic service. Once health and safety concerns have been ruled out, Outdoor Confidence Reset is designed for general daytime outdoor hesitation, while the table above maps situations involving darkness, wet weather, or recent fireworks to their corresponding routines.",
+  },
+];
 
+function InlineSourceLink({ label, url }: { label: string; url: string }) {
+  return (
+    <>
+      {" "}
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-0.5 text-xs font-medium text-brand hover:underline"
+      >
+        <span>({label})</span>
+      </a>
+    </>
+  );
+}
+
+export default function OutdoorConfidenceResetArticle() {
   return (
     <>
       <PageClarityTags siteSection="blog" product="chillpup" pageType="article" />
       <ArticleJsonLd
-        title="Why Is My Dog Suddenly Scared to Go Outside?"
-        description="If your dog suddenly refuses to go outside, learn what to check first, what not to do, and how to start with a smaller outdoor step."
-        url="https://kf-software.com/blog/dog-suddenly-scared-to-go-outside/"
+        title={ARTICLE_TITLE}
+        description={ARTICLE_DESCRIPTION}
+        url={ARTICLE_URL}
+        datePublished={DATE_PUBLISHED}
+        dateModified={DATE_MODIFIED}
+        authorType="Organization"
+        authorName="KF Software"
+        authorUrl="https://kf-software.com/"
         breadcrumbs={[
           { name: "Home", item: "https://kf-software.com/" },
           { name: "ChillPup", item: "https://kf-software.com/chillpup/" },
           { name: "Guides", item: "https://kf-software.com/chillpup/guides/" },
-          { name: "Why Is My Dog Suddenly Scared to Go Outside?", item: "https://kf-software.com/blog/dog-suddenly-scared-to-go-outside/" },
+          { name: ARTICLE_TITLE, item: ARTICLE_URL },
         ]}
         faqs={faqs}
       />
@@ -218,76 +384,130 @@ export default function OutdoorConfidenceResetArticle() {
 
       <main className="theme-chillpup min-h-screen bg-canvas text-ink">
         <article>
-          <section className="border-b border-border py-14 sm:py-18">
+          <section className="border-b border-border py-10 sm:py-14">
             <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-left">
-                            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-medium text-ink-muted">
-                <a href="/" className="hover:text-ink transition">Home</a>
+              <nav
+                aria-label="Breadcrumb"
+                className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-ink-muted"
+              >
+                <a href="/" className="hover:text-ink transition">
+                  Home
+                </a>
                 <span aria-hidden="true">/</span>
-                <a href="/chillpup/" className="hover:text-ink transition">ChillPup</a>
+                <a href="/chillpup/" className="hover:text-ink transition">
+                  ChillPup
+                </a>
                 <span aria-hidden="true">/</span>
-                <a href="/chillpup/guides/" className="hover:text-brand font-semibold transition">Guides</a>
+                <a
+                  href="/chillpup/guides/"
+                  className="hover:text-brand font-semibold transition"
+                >
+                  Guides
+                </a>
               </nav>
-<div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-brand shadow-sm">
+
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand shadow-sm">
                 <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                Walk Fear Pillar Guide
+                Dog Walking &amp; Outdoor Fear
               </div>
-              <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                Why Is My Dog Suddenly Scared to Go Outside?
+
+              <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
+                {ARTICLE_TITLE}
               </h1>
-              <p className="mt-6 text-lg leading-8 text-ink-muted">
-                If your dog suddenly refuses to go outside, do not start by pulling harder or trying to finish the usual walk. First, check whether anything has changed: your dog’s health, the route, the weather, the time of day, recent loud noises, or a scary outdoor moment.
-              </p>
+
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
+                <span>
+                  By{" "}
+                  <a
+                    href="/about/"
+                    className="font-semibold text-ink hover:text-brand hover:underline"
+                  >
+                    KF Software
+                  </a>{" "}
+                  (ChillPup editorial guide)
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Published <time dateTime={DATE_PUBLISHED}>July 6, 2026</time>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Updated <time dateTime={DATE_MODIFIED}>November 24, 2026</time>
+                </span>
+              </div>
+
+              <div className="mt-6 rounded-2xl border border-brand/25 bg-brand-soft/45 p-5 text-sm leading-6 text-ink sm:text-[15px] sm:leading-7">
+                <strong className="font-bold text-ink">Quick answer:</strong> A
+                sudden refusal to go outside can stem from pain, illness, sensory
+                changes, or a stressful outdoor event, so rule out health and
+                route hazards before assuming it is a training issue. Avoid
+                dragging, scolding, or forcing your dog through their usual walk,
+                as force and flooding can heighten fear and avoidance. If your
+                dog seems otherwise well, keep the next outing brief,
+                low-pressure, and at their pace, and end the attempt before signs
+                of distress build.
+              </div>
+
+              <div
+                role="note"
+                aria-label="Veterinary safety notice"
+                className="mt-4 flex items-start gap-3 rounded-2xl border border-amber-500/35 bg-surface-raised p-4 text-sm leading-6 text-ink-muted"
+              >
+                <ShieldAlert
+                  className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400"
+                  aria-hidden="true"
+                />
+                <p>
+                  <strong className="font-semibold text-ink">
+                    Check for urgent health signs first:
+                  </strong>{" "}
+                  If your dog cannot urinate, seems weak or in pain, acts
+                  disoriented, or shows severe distress, contact your
+                  veterinarian before working on outdoor routines.{" "}
+                  <a
+                    href="#health-safety"
+                    className="font-semibold text-brand hover:underline"
+                  >
+                    See full health and safety checks
+                  </a>
+                  .
+                </p>
+              </div>
+
+              <nav
+                aria-label="On this page"
+                className="mt-5 rounded-2xl border border-border bg-surface p-4"
+              >
+                <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
+                  In this guide
+                </p>
+                <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                  {sectionNavItems.map((item) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        className="font-medium text-brand hover:underline"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
 
               <ArticlePhoto
                 src="/assets/door/chillpup-door-sitting.jpg"
                 alt="A small dog sitting near the door on a leash before going outside"
                 priority={true}
                 variant="heroCompactPortrait"
+                frameClassName="dark:border-border dark:bg-surface"
                 className="mt-6"
               />
-
-              <div className="mt-6 space-y-4">
-                <div className="rounded-2xl border border-brand/30 bg-surface p-4 shadow-sm flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
-                      <Footprints className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div className="text-left">
-                      <p className="text-xs font-bold uppercase tracking-wider text-brand">
-                        ChillPup Routine
-                      </p>
-                      <h3 className="text-base font-extrabold text-ink mt-0.5">
-                        Outdoor Confidence Reset
-                      </h3>
-                    </div>
-                  </div>
-                  <a
-                    href="#chillpup-routine"
-                    className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-hover"
-                  >
-                    View Routine
-                  </a>
-                </div>
-
-                <p className="text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  If your dog seems painful, weak, confused, disoriented, suddenly unable to potty, or severely distressed, contact your veterinarian before assuming this is a confidence issue.
-                </p>
-                <p className="text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  If your dog seems otherwise well but has started freezing at the door, planting their feet, or turning back from familiar places, start smaller. A short step outside, a familiar route, and an easy turn-back point are more useful than forcing the old routine.
-                </p>
-                <p className="text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  For dogs who seem otherwise well but suddenly struggle with going outside, ChillPup’s <strong>Outdoor Confidence Reset</strong> routine helps you choose a smaller, owner-guided first step instead of pushing through the usual walk.
-                </p>
-
-                <div className="rounded-2xl border border-brand/20 bg-brand-soft/40 p-5 text-sm leading-6 text-ink">
-                  <strong>Quick answer:</strong> If your dog suddenly refuses to go outside, first check for pain, illness, unsafe route changes, recent loud noises, weather, and time-of-day triggers. If no medical red flags are present, start with a smaller outdoor step instead of forcing the usual walk.
-                </div>
-              </div>
             </div>
           </section>
 
           <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,720px)_320px] lg:justify-center lg:gap-12 lg:px-8 lg:py-16">
-            <div className="space-y-14 lg:space-y-16">
+            <div className="min-w-0 space-y-14 lg:space-y-16">
               <section aria-labelledby="health-safety">
                 <div className="rounded-[28px] border border-amber-500/30 bg-surface-raised p-6 sm:p-8">
                   <div className="flex items-start gap-4">
@@ -295,25 +515,50 @@ export default function OutdoorConfidenceResetArticle() {
                       <ShieldAlert className="h-6 w-6" aria-hidden="true" />
                     </div>
                     <div>
-                      <h2 id="health-safety" className="text-2xl font-extrabold text-ink">
+                      <h2
+                        id="health-safety"
+                        className="scroll-mt-24 text-2xl font-extrabold text-ink"
+                      >
                         First, Check for Health or Safety Changes
                       </h2>
                       <p className="mt-3 leading-7 text-ink-muted">
-                        Do not treat this as an obedience problem if your dog seems painful, weak, sick, confused, or suddenly unable to pee or poop normally. Physical changes can make a dog feel vulnerable outside, causing them to suddenly avoid walks.
+                        Do not treat sudden refusal as an obedience problem if
+                        your dog seems painful, weak, sick, confused, or unable
+                        to pee or poop normally. Veterinary reviews show that
+                        underlying pain and medical conditions frequently
+                        contribute to behavioral changes and avoidance
+                        <InlineSourceLink
+                          label="Mills et al., 2020"
+                          url={SOURCES.mills2020.url}
+                        />
+                        <InlineSourceLink
+                          label="Merck Veterinary Manual"
+                          url={SOURCES.merckDiag.url}
+                        />
+                        .
                       </p>
                     </div>
                   </div>
 
                   <div className="mt-7 space-y-7">
                     <section>
-                      <h3 className="text-lg font-extrabold text-ink">Urgent Signs to Address Immediately</h3>
+                      <h3 className="text-lg font-extrabold text-ink">
+                        Urgent Signs to Address Immediately
+                      </h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">
-                        Contact your veterinarian promptly if you notice any of these signs:
+                        Contact your veterinarian promptly if you notice any of
+                        these signs:
                       </p>
                       <ul className="mt-3 space-y-2">
                         {urgentSigns.map((sign) => (
-                          <li key={sign} className="flex gap-3 text-sm leading-6 text-ink-muted">
-                            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+                          <li
+                            key={sign}
+                            className="flex gap-3 text-sm leading-6 text-ink-muted"
+                          >
+                            <AlertTriangle
+                              className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400"
+                              aria-hidden="true"
+                            />
                             <span>{sign}</span>
                           </li>
                         ))}
@@ -321,14 +566,28 @@ export default function OutdoorConfidenceResetArticle() {
                     </section>
 
                     <section>
-                      <h3 className="text-lg font-extrabold text-ink">Signs to Discuss with Your Vet Before Using a Routine</h3>
+                      <h3 className="text-lg font-extrabold text-ink">
+                        Signs to Discuss with Your Vet Before Using a Routine
+                      </h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">
-                        Schedule a veterinary visit to check for discomfort or sensory changes if:
+                        Schedule a veterinary visit to check for discomfort,
+                        sensory loss, or cognitive changes if
+                        <InlineSourceLink
+                          label="Cornell Pain Guide"
+                          url={SOURCES.cornellPain.url}
+                        />
+                        :
                       </p>
                       <ul className="mt-3 space-y-2">
                         {vetDiscussionSigns.map((sign) => (
-                          <li key={sign} className="flex gap-3 text-sm leading-6 text-ink-muted">
-                            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+                          <li
+                            key={sign}
+                            className="flex gap-3 text-sm leading-6 text-ink-muted"
+                          >
+                            <AlertTriangle
+                              className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400"
+                              aria-hidden="true"
+                            />
                             <span>{sign}</span>
                           </li>
                         ))}
@@ -336,9 +595,15 @@ export default function OutdoorConfidenceResetArticle() {
                     </section>
 
                     <section>
-                      <h3 className="text-lg font-extrabold text-ink">Environmental Hazards</h3>
+                      <h3 className="text-lg font-extrabold text-ink">
+                        Environmental Hazards
+                      </h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">
-                        Sometimes the issue isn&apos;t medical, but the route itself is genuinely unsafe. Check for immediate hazards like heavy construction noise, active thunderstorms, fireworks, loose neighborhood dogs, heavy traffic, or unsafe footing like ice or broken glass.
+                        Sometimes the issue isn&apos;t medical, but the route
+                        itself is genuinely unsafe or overwhelming. Check for
+                        immediate hazards like heavy construction noise, active
+                        thunderstorms, fireworks, loose neighborhood dogs, heavy
+                        traffic, or unsafe footing like ice or broken glass.
                       </p>
                     </section>
                   </div>
@@ -346,25 +611,49 @@ export default function OutdoorConfidenceResetArticle() {
               </section>
 
               <section aria-labelledby="why-outside">
-                <h2 id="why-outside" className="text-3xl font-extrabold text-ink">
+                <h2
+                  id="why-outside"
+                  className="scroll-mt-24 text-3xl font-extrabold text-ink"
+                >
                   Why Dogs Suddenly Avoid Going Outside
                 </h2>
                 <p className="mt-4 text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  When a dog stops at the doorway or hides when the leash appears, something in their environment has disrupted their sense of predictability.
+                  When a dog suddenly pauses at the doorway or pulls back when
+                  the leash appears, the underlying reason is not always obvious
+                  at first. Possible contributors range from physical discomfort
+                  or sensory changes to a recent startling event, weather shifts,
+                  or unfamiliar sights and sounds—and more than one factor can
+                  overlap.
                 </p>
 
                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:hidden">
                   {avoidanceReasons.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
-                      <h3 className="text-base font-extrabold text-ink">{item.title}</h3>
+                    <div
+                      key={item.title}
+                      className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm"
+                    >
+                      <h3 className="text-base font-extrabold text-ink">
+                        {item.title}
+                      </h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">
                         {item.text}
+                        {item.citation ? (
+                          <InlineSourceLink
+                            label={item.citation.label}
+                            url={item.citation.url}
+                          />
+                        ) : null}
                         {item.href && item.linkLabel ? (
                           <>
-                            {" "}If this sounds like your dog, read our guide on{" "}
-                            <a href={item.href} className="font-semibold text-brand hover:underline">
+                            {" "}
+                            If this sounds like your dog, read our guide on{" "}
+                            <a
+                              href={item.href}
+                              className="font-semibold text-brand hover:underline"
+                            >
                               {item.linkLabel}
-                            </a>.
+                            </a>
+                            .
                           </>
                         ) : null}
                       </p>
@@ -374,16 +663,32 @@ export default function OutdoorConfidenceResetArticle() {
 
                 <div className="mt-7 hidden space-y-5 lg:block">
                   {avoidanceReasons.map((item) => (
-                    <div key={item.title} className="border-l border-border pl-5">
-                      <h3 className="text-lg font-extrabold text-ink">{item.title}</h3>
+                    <div
+                      key={item.title}
+                      className="border-l border-border pl-5"
+                    >
+                      <h3 className="text-lg font-extrabold text-ink">
+                        {item.title}
+                      </h3>
                       <p className="mt-2 text-[17px] leading-8 text-ink-muted">
                         {item.text}
+                        {item.citation ? (
+                          <InlineSourceLink
+                            label={item.citation.label}
+                            url={item.citation.url}
+                          />
+                        ) : null}
                         {item.href && item.linkLabel ? (
                           <>
-                            {" "}If this sounds like your dog, read our guide on{" "}
-                            <a href={item.href} className="font-semibold text-brand hover:underline">
+                            {" "}
+                            If this sounds like your dog, read our guide on{" "}
+                            <a
+                              href={item.href}
+                              className="font-semibold text-brand hover:underline"
+                            >
                               {item.linkLabel}
-                            </a>.
+                            </a>
+                            .
                           </>
                         ) : null}
                       </p>
@@ -397,68 +702,170 @@ export default function OutdoorConfidenceResetArticle() {
                 alt="A dog calmly sniffing grass during a short outdoor walk"
                 caption="Short, familiar outdoor moments can be enough at first."
                 aspect="wide"
+                frameClassName="dark:border-border dark:bg-surface"
                 className="my-8"
               />
 
               <section aria-labelledby="what-not-to-do">
-                <h2 id="what-not-to-do" className="text-3xl font-extrabold text-ink">
+                <h2
+                  id="what-not-to-do"
+                  className="scroll-mt-24 text-3xl font-extrabold text-ink"
+                >
                   What Not to Do
                 </h2>
 
                 <div className="mt-6 space-y-4 lg:hidden">
                   {avoidItems.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
-                      <h3 className="text-base font-extrabold text-ink">{item.title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-ink-muted">{item.text}</p>
+                    <div
+                      key={item.title}
+                      className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm"
+                    >
+                      <h3 className="text-base font-extrabold text-ink">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-6 text-ink-muted">
+                        {item.text}
+                        {item.citation ? (
+                          <InlineSourceLink
+                            label={item.citation.label}
+                            url={item.citation.url}
+                          />
+                        ) : null}
+                      </p>
                     </div>
                   ))}
                 </div>
 
                 <div className="mt-6 hidden space-y-6 lg:block">
                   {avoidItems.map((item) => (
-                    <section key={item.title} className="border-l border-border pl-5">
-                      <h3 className="text-lg font-extrabold text-ink">{item.title}</h3>
-                      <p className="mt-2 text-[17px] leading-8 text-ink-muted">{item.text}</p>
+                    <section
+                      key={item.title}
+                      className="border-l border-border pl-5"
+                    >
+                      <h3 className="text-lg font-extrabold text-ink">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-[17px] leading-8 text-ink-muted">
+                        {item.text}
+                        {item.citation ? (
+                          <InlineSourceLink
+                            label={item.citation.label}
+                            url={item.citation.url}
+                          />
+                        ) : null}
+                      </p>
                     </section>
                   ))}
                 </div>
               </section>
 
               <section aria-labelledby="start-smaller">
-                <h2 id="start-smaller" className="text-3xl font-extrabold text-ink">
+                <h2
+                  id="start-smaller"
+                  className="scroll-mt-24 text-3xl font-extrabold text-ink"
+                >
                   Start Smaller Than the Usual Walk
                 </h2>
                 <p className="mt-4 text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  If your dog seems otherwise well but refuses their normal walk, you need to change your definition of success.
+                  If your dog seems otherwise well and medical or immediate
+                  route concerns have been addressed, lower the demand of the
+                  next outing. Gradual, sub-threshold exposure—where your dog
+                  stays calm and can opt out—is the foundation of veterinary
+                  desensitization guidance
+                  <InlineSourceLink
+                    label="Merck Veterinary Manual"
+                    url={SOURCES.merckMod.url}
+                  />
+                  <InlineSourceLink
+                    label="AVSAB"
+                    url={SOURCES.avsab.url}
+                  />
+                  .
                 </p>
                 <blockquote className="mt-6 rounded-[24px] border border-brand/30 bg-brand-soft/60 p-6 text-base leading-7 text-ink">
-                  The first goal is not a normal walk. The first goal is a clean, calm attempt that does not make tomorrow harder.
+                  The first goal is not a full walk. It is a calm, manageable
+                  attempt that keeps your dog feeling safe and avoids adding new
+                  stress.
                 </blockquote>
 
                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:hidden">
                   {smallerSteps.map((step) => (
-                    <div key={step.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
-                      <h3 className="text-base font-extrabold text-ink">{step.title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-ink-muted">{step.text}</p>
+                    <div
+                      key={step.title}
+                      className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm"
+                    >
+                      <h3 className="text-base font-extrabold text-ink">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-6 text-ink-muted">
+                        {step.text}
+                        {step.citation ? (
+                          <InlineSourceLink
+                            label={step.citation.label}
+                            url={step.citation.url}
+                          />
+                        ) : null}
+                      </p>
                     </div>
                   ))}
                 </div>
 
                 <ul className="mt-6 hidden space-y-4 lg:block">
                   {smallerSteps.map((step) => (
-                    <li key={step.title} className="flex gap-3 text-[17px] leading-8 text-ink-muted">
-                      <CheckCircle2 className="mt-1.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
+                    <li
+                      key={step.title}
+                      className="flex gap-3 text-[17px] leading-8 text-ink-muted"
+                    >
+                      <CheckCircle2
+                        className="mt-1.5 h-5 w-5 shrink-0 text-brand"
+                        aria-hidden="true"
+                      />
                       <span>
-                        <strong className="text-ink">{step.title}:</strong> {step.text}
+                        <strong className="text-ink">{step.title}:</strong>{" "}
+                        {step.text}
+                        {step.citation ? (
+                          <InlineSourceLink
+                            label={step.citation.label}
+                            url={step.citation.url}
+                          />
+                        ) : null}
                       </span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-8 rounded-[24px] border border-brand/30 bg-brand-soft/60 p-6">
-                  <p className="text-base leading-7 text-ink">
-                    If your dog seems otherwise well but suddenly struggles with going outside, open ChillPup’s <strong>Outdoor Confidence Reset</strong> routine and choose a smaller first step before the next attempt.
-                  </p>
+                <div className="mt-8 rounded-[24px] border border-brand/30 bg-surface p-5 shadow-sm sm:p-6">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-start gap-3.5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                        <Footprints className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <div className="text-left">
+                        <p className="text-xs font-bold uppercase tracking-wider text-brand">
+                          Optional Owner Tool · ChillPup Routine
+                        </p>
+                        <h3 className="mt-0.5 text-lg font-extrabold text-ink">
+                          Outdoor Confidence Reset
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-6 text-ink-muted">
+                          If your dog seems otherwise well and you want a
+                          structured way to plan shorter threshold steps and log
+                          what you observe, ChillPup&apos;s{" "}
+                          <strong className="text-ink">
+                            Outdoor Confidence Reset
+                          </strong>{" "}
+                          routine is an optional companion tool. It does not
+                          diagnose or treat behavioral or medical conditions.
+                        </p>
+                      </div>
+                    </div>
+                    <a
+                      href="#chillpup-routine"
+                      className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-brand px-4 text-xs font-semibold text-on-brand shadow-sm transition hover:bg-brand-hover"
+                    >
+                      View Routine
+                    </a>
+                  </div>
                 </div>
               </section>
 
@@ -467,33 +874,49 @@ export default function OutdoorConfidenceResetArticle() {
                 alt="A dog looking up toward its owner during a walk"
                 caption="A check-in moment can be more useful than pushing forward."
                 aspect="portrait"
+                frameClassName="dark:border-border dark:bg-surface"
                 className="my-8"
               />
 
-              <section id="chillpup-routine" aria-labelledby="routine-fit">
+              <section
+                id="chillpup-routine"
+                aria-labelledby="routine-fit"
+                className="scroll-mt-24"
+              >
                 <h2 id="routine-fit" className="text-3xl font-extrabold text-ink">
                   Which ChillPup Routine Fits Your Situation?
                 </h2>
                 <p className="mt-4 text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  If your dog seems otherwise well and no medical red flags are present, you can match their behavior to a specific plan.
+                  If your dog seems otherwise well and medical red flags have
+                  been ruled out, you can use the table below to match the
+                  context to an optional ChillPup routine or related guide.
                 </p>
 
-                <div className="mt-6 overflow-hidden rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 overflow-x-auto rounded-[24px] border border-border bg-surface shadow-sm">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead className="bg-surface-muted text-ink">
                       <tr>
-                        <th className="px-4 py-3 font-extrabold sm:px-6">Situation</th>
-                        <th className="px-4 py-3 font-extrabold sm:px-6">Start with this ChillPup routine</th>
+                        <th className="px-4 py-3 font-extrabold sm:px-6">
+                          Situation
+                        </th>
+                        <th className="px-4 py-3 font-extrabold sm:px-6">
+                          Start with this ChillPup routine
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border">
                       {routineRows.map((row) => (
                         <tr key={row.situation}>
-                          <td className="px-4 py-4 align-top text-ink-muted sm:px-6">{row.situation}</td>
+                          <td className="px-4 py-4 align-top text-ink-muted sm:px-6">
+                            {row.situation}
+                          </td>
                           <td className="px-4 py-4 align-top font-semibold text-ink sm:px-6">
                             {row.href && row.linkLabel ? (
                               <>
-                                <a href={row.href} className="text-brand hover:underline">
+                                <a
+                                  href={row.href}
+                                  className="text-brand hover:underline"
+                                >
                                   {row.linkLabel}
                                 </a>{" "}
                                 → {row.routine}
@@ -510,56 +933,96 @@ export default function OutdoorConfidenceResetArticle() {
               </section>
 
               <section aria-labelledby="professional-help">
-                <h2 id="professional-help" className="text-3xl font-extrabold text-ink">
+                <h2
+                  id="professional-help"
+                  className="scroll-mt-24 text-3xl font-extrabold text-ink"
+                >
                   When to Get Professional Help
                 </h2>
                 <p className="mt-4 text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  Contact your veterinarian first if you suspect pain, illness, vision changes, or another physical reason for the sudden outdoor refusal. If the fear is intense, getting worse, difficult to manage safely, or does not improve with shorter, low-pressure attempts, contact a qualified behavior professional or veterinary behaviorist.
+                  Contact your veterinarian first if you suspect pain, illness,
+                  vision or hearing changes, cognitive shifts, or another
+                  physical reason for sudden outdoor refusal. If fear is intense,
+                  worsening, hard to manage safely, or not easing with
+                  low-pressure management, ask your veterinarian about working
+                  with a board-certified veterinary behaviorist (DACVB) or a
+                  qualified, reward-based behavior consultant—and be cautious of
+                  anyone who relies on punitive methods or promises guaranteed
+                  quick fixes
+                  <InlineSourceLink
+                    label="Merck Veterinary Manual"
+                    url={SOURCES.merckDiag.url}
+                  />
+                  <InlineSourceLink
+                    label="AVSAB"
+                    url={SOURCES.avsab.url}
+                  />
+                  .
                 </p>
               </section>
 
               <section aria-labelledby="faq">
-                <h2 id="faq" className="text-3xl font-extrabold text-ink">
+                <h2
+                  id="faq"
+                  className="scroll-mt-24 text-3xl font-extrabold text-ink"
+                >
                   Frequently Asked Questions
                 </h2>
                 <div className="mt-6 divide-y divide-border rounded-[24px] border border-border bg-surface shadow-sm">
-                  <FaqItem title="Why did my dog suddenly become scared to go outside?">
-                    <p>Sudden changes are usually triggered by a recent negative experience, such as a loud noise or an encounter with a loose dog, sudden changes in health or vision, uncomfortable weather, or owner tension on the leash.</p>
-                  </FaqItem>
-
-                  <FaqItem title="Should I force my dog to walk if they refuse?">
-                    <p>No. Forcing or dragging your dog past their comfort zone typically increases their avoidance. It is much more effective to keep trips incredibly short and let them turn back before they get overwhelmed.</p>
-                  </FaqItem>
-
-                  <FaqItem title="Could sudden outdoor fear be medical?">
-                    <p>Yes. Conditions that cause physical pain, sudden vision loss, hearing changes, or cognitive changes in senior dogs can cause them to feel insecure outdoors. Have your veterinarian check them over first.</p>
-                  </FaqItem>
-
-                  <FaqItem title="What if my dog only refuses at night?">
-                    <p>This is common due to reduced visibility, moving shadows from streetlights, or pedestrians appearing suddenly. Stick to brightly lit, highly familiar paths and shorten the route.</p>
-                  </FaqItem>
-
-                  <FaqItem title="What if this started after fireworks?">
-                    <p>Loud, unpredictable sounds can make the next outdoor attempt feel unsafe to the dog. Focus on indoor comfort first, and keep your initial outdoor trips limited to very quick potty breaks close to the door using the <strong>Post-Fireworks Walk Rebuild</strong> routine.</p>
-                  </FaqItem>
-
-                  <FaqItem title="Which ChillPup routine should I use?">
-                    <p>If the refusal is general and happens during the day, start with the <strong>Outdoor Confidence Reset</strong>. If it is tied to specific triggers like storms, darkness, or fireworks, use the dedicated specialized routine listed in the routing table above.</p>
-                  </FaqItem>
+                  {faqs.map((faq) => (
+                    <FaqItem key={faq.question} title={faq.question}>
+                      <p>{faq.answer}</p>
+                    </FaqItem>
+                  ))}
                 </div>
+              </section>
+
+              <section aria-labelledby="sources">
+                <h2
+                  id="sources"
+                  className="scroll-mt-24 text-2xl font-extrabold text-ink"
+                >
+                  Sources and Further Reading
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-ink-muted">
+                  Recommendations in this guide were checked against the
+                  following veterinary and peer-reviewed resources:
+                </p>
+                <ul className="mt-4 space-y-3 rounded-[24px] border border-border bg-surface p-5 text-sm shadow-sm sm:p-6">
+                  {Object.values(SOURCES).map((source) => (
+                    <li key={source.id} className="leading-6 text-ink-muted">
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-baseline gap-1 font-semibold text-brand hover:underline"
+                      >
+                        <span>{source.title}</span>
+                        <ExternalLink
+                          className="h-3 w-3 shrink-0 translate-y-[1px]"
+                          aria-hidden="true"
+                        />
+                      </a>{" "}
+                      — <span className="font-medium text-ink">{source.org}</span>.{" "}
+                      {source.note}
+                    </li>
+                  ))}
+                </ul>
               </section>
             </div>
 
             <aside className="lg:sticky lg:top-24 lg:self-start">
               <div className="rounded-[28px] border border-brand/30 bg-surface p-6 shadow-sm">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
-                  Try the matching routine
+                  Optional companion app
                 </p>
                 <h2 className="mt-3 text-2xl font-extrabold text-ink">
                   Outdoor Confidence Reset
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-ink-muted">
-                  A short, owner-guided ChillPup routine for dogs who seem otherwise well but suddenly struggle with going outside.
+                  An optional, owner-guided ChillPup routine for organizing
+                  short, low-pressure outdoor steps and recording stress signs
+                  for dogs who seem otherwise well.
                 </p>
                 <div className="mt-6 flex flex-col gap-3">
                   <a
@@ -580,7 +1043,10 @@ export default function OutdoorConfidenceResetArticle() {
                   </a>
                 </div>
                 <p className="mt-5 border-t border-border pt-5 text-xs leading-5 text-ink-muted">
-                  ChillPup is not a veterinary or diagnostic app. If your dog shows sudden severe symptoms, pain, collapse, seizures, appetite changes, or unexplained panting or shaking, contact a veterinarian.
+                  ChillPup is not a veterinary or diagnostic app. If your dog
+                  shows sudden severe symptoms, pain, collapse, seizures,
+                  appetite changes, or unexplained panting or shaking, contact a
+                  veterinarian.
                 </p>
               </div>
             </aside>
@@ -613,7 +1079,9 @@ function FaqItem({
   return (
     <section className="p-5 sm:p-6">
       <h3 className="text-lg font-extrabold text-ink">{title}</h3>
-      <div className="mt-2 space-y-3 text-sm leading-6 text-ink-muted">{children}</div>
+      <div className="mt-2 space-y-3 text-sm leading-6 text-ink-muted">
+        {children}
+      </div>
     </section>
   );
 }
