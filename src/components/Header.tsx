@@ -54,7 +54,7 @@ interface HeaderProps {
                   <span className="block text-sm sm:text-base font-bold tracking-[0.14em] text-ink uppercase leading-tight">
                     {brandIdentity.logoText}
                   </span>
-                    <span className="hidden sm:block text-[14px] leading-tight text-ink-muted mt-0.5">
+                    <span className="hidden sm:block lg:hidden xl:block text-[14px] leading-tight text-ink-muted mt-0.5">
                       {brandIdentity.tagline}
                     </span>
                   </span>
@@ -63,7 +63,7 @@ interface HeaderProps {
                 {/* Desktop Horizontal Navigation - visible >= 1024px */}
                 <nav
                   aria-label="Primary navigation"
-                  className="hidden lg:flex items-center gap-6 lg:gap-8"
+                  className="hidden lg:flex items-center gap-5 xl:gap-7 whitespace-nowrap"
                 >
                   {navItems.map((link) => {
                     const isActive = link.label === activeItem;
@@ -119,7 +119,7 @@ interface HeaderProps {
               {isOpen && (
                 <div
                   id="mobile-menu"
-                  className="lg:hidden absolute left-0 right-0 top-full z-50 border-t border-border bg-surface px-6 py-6 shadow-md animate-fade-in"
+                  className="lg:hidden absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain border-t border-border bg-surface px-6 py-6 shadow-md animate-fade-in"
                 >
                     <nav className="flex flex-col gap-3">
                       {navItems.map((link) => {

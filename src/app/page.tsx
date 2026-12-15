@@ -1,4 +1,6 @@
 import React from "react";
+import Image from "next/image";
+import { examples } from "./portfolio/examples";
 import {
   ArrowRight,
   Mail,
@@ -31,6 +33,7 @@ export default function MainLanding() {
       <Header activeItem="Home" />
       <main className="bg-canvas text-ink">
         <HeroSection />
+        <PortfolioSection />
         <WorkIndexSection />
         <EngineeringStudioSection />
         {latestArticles.length > 0 && (
@@ -155,6 +158,69 @@ function HeroSection() {
               </a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PortfolioSection() {
+  return (
+    <section
+      id="portfolio"
+      aria-labelledby="portfolio-heading"
+      className="scroll-mt-20 border-b border-border py-12 sm:py-16"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-brand">
+              Interactive demos
+            </p>
+            <h2 id="portfolio-heading" className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
+              Portfolio
+            </h2>
+          </div>
+          <p className="max-w-sm text-balance text-sm leading-relaxed text-ink-muted sm:text-right">
+            Try either demo in English or Polish. Both use fictional data.
+          </p>
+        </div>
+
+        <div className="mt-7 grid gap-x-8 gap-y-10 md:grid-cols-2">
+          {examples.map(({ slug, preview, stack, en, pl, path }) => (
+            <article key={slug} className="relative flex flex-col">
+              <Image
+                src={preview.en}
+                width={preview.width}
+                height={preview.height}
+                alt={preview.alt}
+                className="h-auto w-full rounded-xl border border-border"
+              />
+              <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h3 className="text-xl font-bold tracking-tight">{en.topic}</h3>
+                <span className="font-mono text-xs font-semibold text-ink-muted">{stack}</span>
+              </div>
+              <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-muted">{en.description}</p>
+              <div className="mt-2 flex items-center gap-6 text-sm">
+                <a
+                  href={path}
+                  aria-label={`Open demo · ${en.topic}`}
+                  className="inline-flex min-h-11 items-center gap-2 font-bold text-brand underline-offset-4 after:absolute after:inset-0 hover:underline focus-visible:underline"
+                >
+                  Open demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={path + "pl/"}
+                  hrefLang="pl"
+                  lang="pl"
+                  aria-label={`Po polsku · ${pl.topic}`}
+                  className="relative inline-flex min-h-11 items-center text-ink-muted underline underline-offset-4 hover:text-brand"
+                >
+                  Po polsku
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

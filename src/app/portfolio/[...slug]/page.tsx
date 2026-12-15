@@ -28,10 +28,8 @@ export function generateMetadata(props: Props): Metadata {
   const { example, lang, copy, url } = resolveSample(props);
   const title = copy.topic + " · " + example.stack;
   const description = copy.description;
-  const preview = example.slug === "payment-reconciliation"
-    ? { url: `/samples/payments/preview-${lang}.png`, width: 1200, height: 900 }
-    : { url: "/samples/catalog/preview.png", width: 1000, height: 750 };
-  const images = [{ ...preview, alt: copy.description }];
+  const { preview } = example;
+  const images = [{ url: preview[lang], width: preview.width, height: preview.height, alt: copy.description }];
   return {
     title,
     description,
