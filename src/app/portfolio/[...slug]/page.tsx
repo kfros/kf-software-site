@@ -1,0 +1,104 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import { KfLogoMark } from "@/components/KfLogoMark";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { examples, type Language } from "../examples";
+import { readCatalog } from "../catalog";
+import { CatalogReport } from "../CatalogReport";
+import { PaymentReport } from "../PaymentReport";
+
+type Props = { params: { slug: string[] } };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return examples.flatMap(({ slug }) => [{ slug: [slug] }, { slug: [slug, "pl"] }]);
+}
+
+function resolveSample({ params }: Props) {
+  const [name, locale] = params.slug;
+  const example = examples.find((item) => item.slug === name);
+  if (!example || params.slug.length > 2 || (locale && locale !== "pl")) notFound();
+  const lang: Language = locale === "pl" ? "pl" : "en";
+  return { example, lang, copy: example[lang], url: example.path + (locale ? "pl/" : "") };
+}
+
+export function generateMetadata(props: Props): Metadata {
+  const { example, lang, copy, url } = resolveSample(props);
+  const title = copy.topic + " · " + example.stack;
+  const description = copy.description;
+  const preview = example.slug === "payment-reconciliation"
+    ? { url: `/samples/payments/preview-${lang}.png`, width: 1200, height: 900 }
+    : { url: "/samples/catalog/preview.png", width: 1000, height: 750 };
+  const images = [{ ...preview, alt: copy.description }];
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: { en: example.path, pl: example.path + "pl/", "x-default": example.path },
+    },
+    openGraph: {
+      title, description, url, images, type: "website", siteName: "KF Software",
+      locale: lang === "pl" ? "pl_PL" : "en_GB",
+    },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
+
+export default function SamplePage(props: Props) {
+  const { example, lang, copy } = resolveSample(props);
+  const pl = lang === "pl";
+  const other = examples.find((item) => item.slug !== example.slug);
+  return (
+    <main lang={lang} className="mx-auto max-w-5xl px-4 pb-10 text-ink sm:px-8">
+      <header className="flex items-center justify-between gap-2 border-b border-border py-4">
+        <div className="flex items-center gap-2">
+          <KfLogoMark className="h-9 w-9" />
+          <div className="text-sm font-bold tracking-tight">
+            Kyryl Frosyniak
+            <span className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted">KF Software</span>
+          </div>
+        </div>
+        <div className="flex items-center gap-1">
+          <nav aria-label={pl ? "Język" : "Language"} className="flex text-sm font-bold">
+            {(["en", "pl"] as const).map((code) => (
+              <a key={code} href={example.path + (code === "pl" ? "pl/" : "")}
+                hrefLang={code} lang={code} aria-label={code === "pl" ? "Polski" : "English"}
+                aria-current={lang === code ? "page" : undefined}
+                className="grid h-11 w-10 place-items-center border-b-2 border-transparent uppercase hover:text-brand aria-[current=page]:border-brand aria-[current=page]:text-brand">
+                {code}
+              </a>
+            ))}
+          </nav>
+          <ThemeToggle />
+        </div>
+      </header>
+
+      <div className="mb-6 mt-8 sm:mt-12">
+        <p className="font-mono text-xs font-bold uppercase tracking-wider text-brand">
+          {example.stack} · {copy.topic}
+        </p>
+        <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{copy.title}</h1>
+        <p className="mt-3 text-sm text-ink-muted">
+          {pl ? "Demo na fikcyjnych danych, przygotowane z pomocą AI." : "Demo built with AI assistance using fictional data."}
+        </p>
+      </div>
+
+      {example.slug === "payment-reconciliation"
+        ? <PaymentReport lang={lang} />
+        : <CatalogReport lang={lang} records={readCatalog()} />}
+
+      {other && (
+        <footer className="mt-9 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-5 text-sm">
+          <span className="text-ink-muted">{pl ? "Drugi przykład" : "Another work sample"}</span>
+          <a className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand hover:underline"
+            href={other.path + (pl ? "pl/" : "")}>
+            {other[lang].topic} <ArrowRight aria-hidden="true" size={16} />
+          </a>
+        </footer>
+      )}
+    </main>
+  );
+}

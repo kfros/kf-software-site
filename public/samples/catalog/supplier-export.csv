@@ -1,0 +1,16 @@
+SupplierSKU;ItemName;NetPricePLN;QtyOnHand;ValidFrom
+ wh-001 ;"Work gloves, size M";12,5;28;14.12.2026
+WH-002;"Measuring tape; 5 m";18.00;0;2026-12-14
+
+WH-003;"Sanding pad ""Fine""";4,25;12;14.12.2026
+WH-004;Utility knife;abc;5;2026-12-14
+WH-005;Safety glasses;9,90;-3;2026-12-14
+WH-006;Cable ties;6.10;20;31.02.2026
+WH-007;;3,50;11;2026-12-14
+WH-008;Drill bit;11.90;7;2026-12-14
+ wh-008 ;Drill bit;12.90;7;2026-12-14
+;Packing tape;6.50;4;2026-12-14
+WH-009;Żarówka E14;8,20;15;15.12.2026
+WH-010;Paper masking tape;5.25;12;2026-12-14;EXTRA
+WH-011;Clamps;15,00;4;2026-12-14
+WH-012;Utility blades;6.10;3;2026-12-14
