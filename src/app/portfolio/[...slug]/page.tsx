@@ -28,10 +28,8 @@ export function generateMetadata(props: Props): Metadata {
   const { example, lang, copy, url } = resolveSample(props);
   const title = copy.topic + " · " + example.stack;
   const description = copy.description;
-  const preview = example.slug === "payment-reconciliation"
-    ? { url: `/samples/payments/preview-${lang}.png`, width: 1200, height: 900 }
-    : { url: "/samples/catalog/preview.png", width: 1000, height: 750 };
-  const images = [{ ...preview, alt: copy.description }];
+  const { preview } = example;
+  const images = [{ url: preview[lang], width: preview.width, height: preview.height, alt: copy.description }];
   return {
     title,
     description,
@@ -54,13 +52,17 @@ export default function SamplePage(props: Props) {
   return (
     <main lang={lang} className="mx-auto max-w-5xl px-4 pb-10 text-ink sm:px-8">
       <header className="flex items-center justify-between gap-2 border-b border-border py-4">
-        <div className="flex items-center gap-2">
-          <KfLogoMark className="h-9 w-9" />
-          <div className="text-sm font-bold tracking-tight">
+        <a
+          href="/"
+          className="flex min-h-11 items-center gap-2 rounded-lg transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        >
+          <KfLogoMark className="h-9 w-9 shrink-0" />
+          <span className="text-sm font-bold tracking-tight">
             Kyryl Frosyniak
             <span className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted">KF Software</span>
-          </div>
-        </div>
+            <span className="sr-only">{pl ? "Strona główna" : "Home"}</span>
+          </span>
+        </a>
         <div className="flex items-center gap-1">
           <nav aria-label={pl ? "Język" : "Language"} className="flex text-sm font-bold">
             {(["en", "pl"] as const).map((code) => (

@@ -39,9 +39,9 @@ export function Footer() {
   return (
       <footer className="bg-surface border-t border-border text-ink-muted pt-12 sm:pt-16 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
-            <div className="flex flex-col lg:flex-row lg:justify-between items-start gap-12 pb-12 border-b border-border">
+            <div className="flex flex-col xl:flex-row xl:justify-between items-start gap-12 pb-12 border-b border-border">
               {/* Brand Column */}
-              <div className="flex flex-col items-start w-full lg:max-w-[240px]">
+              <div className="flex flex-col items-start w-full xl:max-w-[240px]">
                 <div className="flex items-center gap-3">
                     <KfLogoMark className="text-ink h-9 w-9 shrink-0" aria-hidden="true" />
                     <span className="text-sm font-bold tracking-[0.14em] text-ink uppercase leading-none">
@@ -61,7 +61,7 @@ export function Footer() {
               </div>
 
               {/* Navigation Groups Grid */}
-              <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:flex lg:gap-10 xl:gap-16 w-full lg:w-auto justify-between lg:justify-start">
+              <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 xl:flex xl:gap-8 w-full xl:w-auto justify-between xl:justify-start">
                 {navGroups.map((group) => (
                   <div key={group.title} className="min-w-[110px]">
                       <h4 className="text-[13px] font-bold tracking-[0.08em] uppercase text-ink mb-3.5 block">
@@ -84,7 +84,7 @@ export function Footer() {
               </div>
 
               {/* Business Details Card */}
-              <div className="w-full lg:w-[320px] lg:min-w-[300px] lg:max-w-[360px] shrink-0">
+              <div className="w-full xl:w-[320px] shrink-0">
                 <div className="bg-surface-muted border border-border rounded-2xl p-5 sm:p-6 text-ink">
                       <div className="flex flex-col gap-2 text-[14px] leading-[1.8]">
                         <p className="font-semibold text-ink">KYRYL FROSYNIAK Solutions</p>

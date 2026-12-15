@@ -1,7 +1,16 @@
+const catalogPreview = "/samples/catalog/preview.png";
+
 export const examples = [
   {
     slug: "payment-reconciliation",
     stack: "C# / .NET",
+    preview: {
+      en: "/samples/payments/preview-en.png",
+      pl: "/samples/payments/preview-pl.png",
+      width: 1200,
+      height: 900,
+      alt: "Matching transfer IDs leave PLN 600 due. Two distinct IDs leave PLN 200 due.",
+    },
     en: {
       topic: "Payment reconciliation",
       title: "One payment or two?",
@@ -16,6 +25,13 @@ export const examples = [
   {
     slug: "csv-import",
     stack: "PowerShell",
+    preview: {
+      en: catalogPreview,
+      pl: catalogPreview,
+      width: 1000,
+      height: 750,
+      alt: "A supplier row before and after conversion, with errors listed by source line and SKU.",
+    },
     en: {
       topic: "Supplier CSV import",
       title: "Which rows can be imported?",
