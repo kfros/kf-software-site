@@ -7,6 +7,7 @@ import {
   Server,
   ShieldCheck,
 } from "lucide-react";
+import { examples } from "../portfolio/examples";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactModal } from "../contact-modal";
@@ -109,6 +110,34 @@ export default function EngineeringPage() {
               >
                 Read engineering notes
               </a>
+            </div>
+          </section>
+
+          <section id="work-samples" aria-labelledby="samples-heading" className="scroll-mt-24 border-b border-border py-12 sm:py-16">
+            <h2 id="samples-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Interactive work samples
+            </h2>
+            <p className="mt-2 text-sm text-ink-muted">
+              Follow a transaction or a product row through to its CSV report. Both examples use fictional data.
+            </p>
+            <div className="mt-6 divide-y divide-border border-t border-border">
+              {examples.map((example) => (
+                <article key={example.slug} className="grid gap-3 py-6 sm:grid-cols-12 sm:gap-6">
+                  <div className="sm:col-span-3">
+                    <p className="font-mono text-xs font-bold uppercase tracking-wider text-ink-muted">{example.stack}</p>
+                    <h3 className="mt-1 text-lg font-bold">{example.en.topic}</h3>
+                  </div>
+                  <p className="text-[15px] leading-relaxed text-ink-muted sm:col-span-6">{example.en.description}</p>
+                  <div className="flex items-center gap-5 sm:col-span-3 sm:justify-end">
+                    <a href={example.path} aria-label={`Open demo · ${example.en.topic}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand hover:underline">
+                      Open demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                    <a href={example.path + "pl/"} lang="pl" aria-label={`Po polsku · ${example.pl.topic}`} className="inline-flex min-h-11 items-center text-sm text-ink-muted underline underline-offset-4">
+                      PL
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
           </section>
 

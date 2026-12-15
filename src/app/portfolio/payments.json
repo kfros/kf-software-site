@@ -1,0 +1,270 @@
+{
+  "invoice": {
+    "number": "FV/184/11/2026",
+    "amount": 1000,
+    "asOf": "2026-11-30"
+  },
+  "scenarios": [
+    {
+      "name": "duplicate",
+      "once": {
+        "applied": 400,
+        "outstanding": 600,
+        "entries": [
+          {
+            "row": {
+              "import": 1,
+              "line": 2,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Applied"
+          },
+          {
+            "row": {
+              "import": 1,
+              "line": 3,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Repeat"
+          }
+        ]
+      },
+      "twice": {
+        "applied": 400,
+        "outstanding": 600,
+        "entries": [
+          {
+            "row": {
+              "import": 1,
+              "line": 2,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Applied"
+          },
+          {
+            "row": {
+              "import": 1,
+              "line": 3,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Repeat"
+          },
+          {
+            "row": {
+              "import": 2,
+              "line": 2,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Repeat"
+          },
+          {
+            "row": {
+              "import": 2,
+              "line": 3,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Repeat"
+          }
+        ]
+      }
+    },
+    {
+      "name": "separate",
+      "once": {
+        "applied": 800,
+        "outstanding": 200,
+        "entries": [
+          {
+            "row": {
+              "import": 1,
+              "line": 2,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Applied"
+          },
+          {
+            "row": {
+              "import": 1,
+              "line": 3,
+              "payment": {
+                "id": "BN-7805",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Applied"
+          }
+        ]
+      },
+      "twice": {
+        "applied": 800,
+        "outstanding": 200,
+        "entries": [
+          {
+            "row": {
+              "import": 1,
+              "line": 2,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Applied"
+          },
+          {
+            "row": {
+              "import": 1,
+              "line": 3,
+              "payment": {
+                "id": "BN-7805",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Applied"
+          },
+          {
+            "row": {
+              "import": 2,
+              "line": 2,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Repeat"
+          },
+          {
+            "row": {
+              "import": 2,
+              "line": 3,
+              "payment": {
+                "id": "BN-7805",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Repeat"
+          }
+        ]
+      }
+    },
+    {
+      "name": "conflict",
+      "once": {
+        "applied": 0,
+        "outstanding": null,
+        "entries": [
+          {
+            "row": {
+              "import": 1,
+              "line": 2,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Review"
+          },
+          {
+            "row": {
+              "import": 1,
+              "line": 3,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 450
+              }
+            },
+            "treatment": "Review"
+          }
+        ]
+      },
+      "twice": {
+        "applied": 0,
+        "outstanding": null,
+        "entries": [
+          {
+            "row": {
+              "import": 1,
+              "line": 2,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Review"
+          },
+          {
+            "row": {
+              "import": 1,
+              "line": 3,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 450
+              }
+            },
+            "treatment": "Review"
+          },
+          {
+            "row": {
+              "import": 2,
+              "line": 2,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 400
+              }
+            },
+            "treatment": "Review"
+          },
+          {
+            "row": {
+              "import": 2,
+              "line": 3,
+              "payment": {
+                "id": "BN-7804",
+                "date": "2026-11-23",
+                "amount": 450
+              }
+            },
+            "treatment": "Review"
+          }
+        ]
+      }
+    }
+  ]
+}

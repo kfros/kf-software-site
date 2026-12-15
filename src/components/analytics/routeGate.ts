@@ -1,11 +1,12 @@
 /**
- * Fail-closed route gate for financial routes that must never load
+ * Fail-closed route gate for financial routes and standalone portfolio demos that must never load
  * Microsoft Clarity, session replay, or the general Clarity consent banner.
  */
 
 const ISOLATED_PREFIXES = [
   "/tools/payday-balance",
   "/research/cash-timing",
+  "/portfolio",
 ] as const;
 
 export function normalizeRoutePath(rawPath: string | null | undefined): string | null {
@@ -22,7 +23,7 @@ export function normalizeRoutePath(rawPath: string | null | undefined): string |
 }
 
 /**
- * Returns true if the path is unknown/unset (fail-closed) or matches an isolated financial route.
+ * Returns true if the path is unknown/unset (fail-closed) or matches an isolated route.
  */
 export function isIsolatedFinancialRoute(
   nextPathname: string | null | undefined,
