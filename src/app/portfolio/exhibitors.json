@@ -1,0 +1,71 @@
+{
+  "sources": [
+    { "file": "poznan.csv", "row": 2, "event": "Poznań", "id": "K-104", "name": "Korvia sp. z o.o.", "stand": "A12" },
+    { "file": "poznan.csv", "row": 3, "event": "Poznań", "id": "K-202", "name": "Mirado", "stand": "B06" },
+    { "file": "poznan.csv", "row": 4, "event": "Poznań", "id": "K-305", "name": "Velora", "stand": "F14" },
+    { "file": "lodz.csv", "row": 2, "event": "Łódź", "id": "K-104", "name": "KORVIA", "stand": "D09" },
+    { "file": "lodz.csv", "row": 3, "event": "Łódź", "id": "K-207", "name": "Mirado", "stand": "C11" },
+    { "file": "lodz.csv", "row": 4, "event": "Łódź", "id": "", "name": "Velora", "stand": "B20" }
+  ],
+  "scenarios": [
+    {
+      "confirmedId": "",
+      "companies": [
+        { "id": "K-104", "name": "Korvia", "owner": "Ewa" },
+        { "id": "K-202", "name": "Mirado", "owner": "" },
+        { "id": "K-207", "name": "Mirado", "owner": "" },
+        { "id": "K-305", "name": "Velora", "owner": "" }
+      ],
+      "attendance": [
+        { "id": "K-104", "event": "Poznań", "stand": "A12", "file": "poznan.csv", "row": 2 },
+        { "id": "K-202", "event": "Poznań", "stand": "B06", "file": "poznan.csv", "row": 3 },
+        { "id": "K-305", "event": "Poznań", "stand": "F14", "file": "poznan.csv", "row": 4 },
+        { "id": "K-104", "event": "Łódź", "stand": "D09", "file": "lodz.csv", "row": 2 },
+        { "id": "K-207", "event": "Łódź", "stand": "C11", "file": "lodz.csv", "row": 3 }
+      ],
+      "review": [
+        { "file": "lodz.csv", "row": 4, "event": "Łódź", "id": "", "name": "Velora", "stand": "B20" }
+      ],
+      "replay": { "newFirms": 0, "newVisits": 0 }
+    },
+    {
+      "confirmedId": "K-305",
+      "companies": [
+        { "id": "K-104", "name": "Korvia", "owner": "Ewa" },
+        { "id": "K-202", "name": "Mirado", "owner": "" },
+        { "id": "K-207", "name": "Mirado", "owner": "" },
+        { "id": "K-305", "name": "Velora", "owner": "" }
+      ],
+      "attendance": [
+        { "id": "K-104", "event": "Poznań", "stand": "A12", "file": "poznan.csv", "row": 2 },
+        { "id": "K-202", "event": "Poznań", "stand": "B06", "file": "poznan.csv", "row": 3 },
+        { "id": "K-305", "event": "Poznań", "stand": "F14", "file": "poznan.csv", "row": 4 },
+        { "id": "K-104", "event": "Łódź", "stand": "D09", "file": "lodz.csv", "row": 2 },
+        { "id": "K-207", "event": "Łódź", "stand": "C11", "file": "lodz.csv", "row": 3 },
+        { "id": "K-305", "event": "Łódź", "stand": "B20", "file": "lodz.csv", "row": 4 }
+      ],
+      "review": [],
+      "replay": { "newFirms": 0, "newVisits": 0 }
+    },
+    {
+      "confirmedId": "K-418",
+      "companies": [
+        { "id": "K-104", "name": "Korvia", "owner": "Ewa" },
+        { "id": "K-202", "name": "Mirado", "owner": "" },
+        { "id": "K-207", "name": "Mirado", "owner": "" },
+        { "id": "K-305", "name": "Velora", "owner": "" },
+        { "id": "K-418", "name": "Velora", "owner": "" }
+      ],
+      "attendance": [
+        { "id": "K-104", "event": "Poznań", "stand": "A12", "file": "poznan.csv", "row": 2 },
+        { "id": "K-202", "event": "Poznań", "stand": "B06", "file": "poznan.csv", "row": 3 },
+        { "id": "K-305", "event": "Poznań", "stand": "F14", "file": "poznan.csv", "row": 4 },
+        { "id": "K-104", "event": "Łódź", "stand": "D09", "file": "lodz.csv", "row": 2 },
+        { "id": "K-207", "event": "Łódź", "stand": "C11", "file": "lodz.csv", "row": 3 },
+        { "id": "K-418", "event": "Łódź", "stand": "B20", "file": "lodz.csv", "row": 4 }
+      ],
+      "review": [],
+      "replay": { "newFirms": 0, "newVisits": 0 }
+    }
+  ]
+}

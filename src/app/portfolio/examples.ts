@@ -1,6 +1,6 @@
 const catalogPreview = "/samples/catalog/preview.png";
 
-export const examples = [
+export const examples = ([
   {
     slug: "payment-reconciliation",
     stack: "C# / .NET",
@@ -43,6 +43,27 @@ export const examples = [
       description: "W przykładowym pliku dostawcy jest 14 rekordów. Sześć wierszy przeszło walidację. Sprawdź pozostałe osiem, w tym dwie ceny dla tego samego SKU.",
     },
   },
-].map((example) => ({ ...example, path: `/portfolio/${example.slug}/` }));
+  {
+    slug: "exhibitor-crm",
+    stack: "C# / .NET",
+    preview: {
+      en: "/samples/exhibitors/preview-en.png",
+      pl: "/samples/exhibitors/preview-pl.png",
+      width: 1200,
+      height: 900,
+      alt: "Korvia’s booths A12 in Poznań and D09 in Łódź share one CRM record under ID K-104.",
+    },
+    en: {
+      topic: "Exhibitor CRM import",
+      title: "Two exhibitor lists. How many companies?",
+      description: "Match exhibitors across two trade shows. Resolve a missing ID, check the repeat import and download the CRM records and row-by-row report.",
+    },
+    pl: {
+      topic: "Import wystawców do CRM",
+      title: "Dwie listy wystawców. Ile firm w CRM?",
+      description: "Porównaj listy z dwóch targów. Uzupełnij brakujące ID, sprawdź wynik ponownego importu i pobierz plik dla CRM oraz raport dla każdego wiersza.",
+    },
+  },
+] as const).map((example) => ({ ...example, path: `/portfolio/${example.slug}/` }));
 
 export type Language = "en" | "pl";

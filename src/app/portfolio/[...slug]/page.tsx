@@ -6,6 +6,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { examples, type Language } from "../examples";
 import { readCatalog } from "../catalog";
 import { CatalogReport } from "../CatalogReport";
+import { ExhibitorReport } from "../ExhibitorReport";
 import { PaymentReport } from "../PaymentReport";
 
 type Props = { params: { slug: string[] } };
@@ -45,10 +46,16 @@ export function generateMetadata(props: Props): Metadata {
   };
 }
 
+const reports = {
+  "payment-reconciliation": PaymentReport,
+  "csv-import": ({ lang }: { lang: Language }) => <CatalogReport lang={lang} records={readCatalog()} />,
+  "exhibitor-crm": ExhibitorReport,
+};
+
 export default function SamplePage(props: Props) {
   const { example, lang, copy } = resolveSample(props);
   const pl = lang === "pl";
-  const other = examples.find((item) => item.slug !== example.slug);
+  const Report = reports[example.slug];
   return (
     <main lang={lang} className="mx-auto max-w-5xl px-4 pb-10 text-ink sm:px-8">
       <header className="flex items-center justify-between gap-2 border-b border-border py-4">
@@ -88,19 +95,17 @@ export default function SamplePage(props: Props) {
         </p>
       </div>
 
-      {example.slug === "payment-reconciliation"
-        ? <PaymentReport lang={lang} />
-        : <CatalogReport lang={lang} records={readCatalog()} />}
+      <Report lang={lang} />
 
-      {other && (
-        <footer className="mt-9 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-5 text-sm">
-          <span className="text-ink-muted">{pl ? "Drugi przykład" : "Another work sample"}</span>
-          <a className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand hover:underline"
-            href={other.path + (pl ? "pl/" : "")}>
+      <footer className="mt-9 flex flex-wrap items-center gap-x-6 border-t border-border pt-5 text-sm">
+        <span className="w-full text-ink-muted sm:mr-auto sm:w-auto">{pl ? "Pozostałe przykłady" : "More work samples"}</span>
+        {examples.filter((item) => item.slug !== example.slug).map((other) => (
+          <a key={other.slug} className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand hover:underline"
+            href={other.path + (pl ? "pl/" : "")} hrefLang={lang}>
             {other[lang].topic} <ArrowRight aria-hidden="true" size={16} />
           </a>
-        </footer>
-      )}
+        ))}
+      </footer>
     </main>
   );
 }
