@@ -118,7 +118,7 @@ export default function EngineeringPage() {
               Interactive work samples
             </h2>
             <p className="mt-2 text-sm text-ink-muted">
-              Follow a transaction or a product row through to its CSV report. Both examples use fictional data.
+              Trace a payment, a product or an exhibitor from the source file to the CSV report. All examples use fictional data.
             </p>
             <div className="mt-6 divide-y divide-border border-t border-border">
               {examples.map((example) => (

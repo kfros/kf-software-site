@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Download, RotateCw } from "lucide-react";
 import type { Language } from "./examples";
+import { csvHref } from "./csvHref";
 import report from "./payments.json";
 
 const { invoice, scenarios } = report;
@@ -61,9 +62,7 @@ function csvLink(lang: Language, name: Scenario, result: Result) {
     [t.total, invoice.number, invoice.asOf, "", "", "", "", "", balance === null ? t.held : "",
       amount(invoice.amount), balance === null ? "" : amount(result.applied), balance === null ? "" : amount(balance)],
   ];
-  const csv = rows.map((row) => row.map((field) => '"' + String(field).replace(/"/g, '""') + '"')
-    .join(lang === "pl" ? ";" : ",")).join("\r\n");
-  return "data:text/csv;charset=utf-8," + encodeURIComponent("\uFEFF" + csv + "\r\n");
+  return csvHref(lang, rows);
 }
 
 export function PaymentReport({ lang }: { lang: Language }) {

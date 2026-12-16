@@ -182,11 +182,11 @@ function PortfolioSection() {
             </h2>
           </div>
           <p className="max-w-sm text-balance text-sm leading-relaxed text-ink-muted sm:text-right">
-            Try either demo in English or Polish. Both use fictional data.
+            Explore each demo in English or Polish using fictional data.
           </p>
         </div>
 
-        <div className="mt-7 grid gap-x-8 gap-y-10 md:grid-cols-2">
+        <div className="mt-7 grid gap-x-6 gap-y-10 md:grid-cols-3">
           {examples.map(({ slug, preview, stack, en, pl, path }) => (
             <article key={slug} className="relative flex flex-col">
               <Image
