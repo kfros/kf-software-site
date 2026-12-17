@@ -621,6 +621,16 @@
   outline: 2px solid rgb(var(--focus));
   outline-offset: 2px;
 }
+@media (max-width: 63.99rem) {
+  .analytics-choice {
+    position: static;
+    width: auto;
+    border-width: 0 0 1px;
+    background: rgb(var(--canvas));
+    box-shadow: none;
+    padding: 0.65rem max(1rem, 4vw) 0.15rem;
+  }
+}
 @media (max-width: 46rem) {
   .service-lead,
   .service-list > div {

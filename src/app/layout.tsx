@@ -7,7 +7,6 @@ import "./cases.css";
 import { brandIdentity, heroContent } from "./content";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { MicrosoftClarity } from "@/components/analytics/MicrosoftClarity";
-import { AnalyticsConsentBanner } from "@/components/analytics/AnalyticsConsentBanner";
 import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 
 const inter = Inter({
@@ -91,7 +90,6 @@ export default function RootLayout({
           {children}
           <ScrollToTopButton />
           <MicrosoftClarity />
-          <AnalyticsConsentBanner />
         </body>
     </html>
   );
