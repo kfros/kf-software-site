@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import { KfLogoMark } from "./KfLogoMark";
 import { primaryNavigation, type NavItem } from "@/config/site-navigation";
 import { ThemeToggle } from "./ThemeToggle";
+import { AnalyticsConsentBanner } from "./analytics/AnalyticsConsentBanner";
 
 export type { NavItem };
 
@@ -58,39 +59,42 @@ export function Header({
   }
 
   return (
-    <header className="masthead">
-      <div className="frame masthead-inner">
-        <a href="/" className="wordmark" aria-label="KF Software home">
-          <KfLogoMark className="brand-mark" />
-          <span>KF Software</span>
-        </a>
-        <nav className="masthead-nav" aria-label="Primary navigation">
+    <>
+      <header className="masthead">
+        <div className="frame masthead-inner">
+          <a href="/" className="wordmark" aria-label="KF Software home">
+            <KfLogoMark className="brand-mark" />
+            <span>KF Software</span>
+          </a>
+          <nav className="masthead-nav" aria-label="Primary navigation">
+            {links()}
+          </nav>
+          <div className="masthead-tools">
+            <ThemeToggle />
+            <a className="masthead-contact" href={ctaHref}>
+              {ctaLabel}
+            </a>
+            <button
+              ref={menuButton}
+              className="menu-toggle"
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+              onClick={() => setOpen(!open)}
+            >
+              {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
+        <nav id="mobile-menu" className="masthead-mobile" aria-label="Mobile navigation" hidden={!open}>
           {links()}
-        </nav>
-        <div className="masthead-tools">
-          <ThemeToggle />
-          <a className="masthead-contact" href={ctaHref}>
+          <a href={ctaHref} onClick={() => setOpen(false)}>
             {ctaLabel}
           </a>
-          <button
-            ref={menuButton}
-            className="menu-toggle"
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-          </button>
-        </div>
-      </div>
-      <nav id="mobile-menu" className="masthead-mobile" aria-label="Mobile navigation" hidden={!open}>
-        {links()}
-        <a href={ctaHref} onClick={() => setOpen(false)}>
-          {ctaLabel}
-        </a>
-      </nav>
-    </header>
+        </nav>
+      </header>
+      <AnalyticsConsentBanner />
+    </>
   );
 }
