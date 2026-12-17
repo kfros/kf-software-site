@@ -23,7 +23,7 @@ import { HeroPhones } from "@/components/HeroPhones";
 import { AppStoreBadge } from "@/components/AppStoreBadge";
 import { GooglePlayBadge } from "@/components/GooglePlayBadge";
 import { PageClarityTags } from "@/components/analytics/PageClarityTags";
-import { StatusLabel } from "@/components/editorial/StatusLabel";
+import Image from "next/image";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../store-links";
 
 export const metadata: Metadata = {
@@ -147,28 +147,15 @@ export default function ChillPupLanding() {
     <>
       <PageClarityTags siteSection="chillpup" product="chillpup" pageType="landing" />
       <Header activeItem="ChillPup" />
-      <main className="theme-chillpup bg-canvas text-ink">
+      <main className="theme-chillpup product-page bg-canvas text-ink">
         {/* 1. Hero Section (Asymmetric Product Proposition & Real Mobile Screens) */}
         <section className="py-14 sm:py-20 lg:py-24 border-b border-border">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
               {/* Copy Column (7 cols) */}
               <div className="lg:col-span-7 flex flex-col justify-center text-left">
-                <div className="flex flex-wrap items-center gap-3 mb-4">
-                  <StatusLabel status="LIVE PRODUCT" />
-                  <span className="text-xs font-mono text-ink-muted">
-                    iOS App Store & Google Play
-                  </span>
-                </div>
-
-                <h1 className="text-3xl font-extrabold text-ink sm:text-4xl lg:text-5xl leading-[1.15] tracking-tight">
-                  ChillPup is for moments when your dog is already stressed and you do not want to search through long articles on your phone.
-                </h1>
-
-                <p className="mt-6 text-base sm:text-lg leading-relaxed text-ink-muted max-w-2xl">
-                  Short, owner-guided routines for fireworks, loud noises, visitors, travel,
-                  and everyday tension. Know what to do when your dog needs calm support.
-                </p>
+                <h1 className="product-title">ChillPup</h1>
+                <p className="deck">Short, guided routines for dog owners. Choose what’s happening today, from a noisy evening to a dog that stops at the door, and follow one step at a time.</p>
 
                 <div className="mt-8 flex flex-row items-center gap-4 flex-wrap">
                   <a
@@ -207,23 +194,11 @@ export default function ChillPupLanding() {
           </div>
         </section>
 
-        {/* 2. Problem Premise & Real Canine Calm Banner */}
+        {/* An owner and dog at rest between routines. */}
         <section className="py-16 sm:py-20 border-b border-border bg-surface-muted/30">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-10">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-product-accent">
-                The Problem
-              </span>
-              <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ink leading-tight">
-                When your dog is stressed, long advice is too slow.
-              </h2>
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-ink-muted">
-                When fireworks start or guests arrive, most owners do not need another long training guide. They need a calm sequence they can follow without guessing.
-              </p>
-            </div>
-
             <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-xs">
-              <img
+              <Image width={1024} height={500} sizes="(max-width: 700px) 96vw, 1024px"
                 src="/images/chillpup_banner.jpg"
                 alt="A calm dog resting at home while its owner gently stays nearby."
                 className="w-full h-auto object-cover max-h-[460px]"
@@ -237,9 +212,6 @@ export default function ChillPupLanding() {
         <section className="py-16 sm:py-20 border-b border-border" id="solution">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-12">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-product-accent">
-                Guided Method
-              </span>
               <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
                 Simple guidance when the moment is already happening.
               </h2>
@@ -275,11 +247,8 @@ export default function ChillPupLanding() {
         <section className="py-16 sm:py-20 border-b border-border bg-surface-muted/30" id="stressful_moments">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-12">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-product-accent">
-                Situational Support
-              </span>
               <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
-                Built for real stressful moments.
+                Choose a situation
               </h2>
             </div>
 
@@ -315,7 +284,7 @@ export default function ChillPupLanding() {
               <div className="lg:col-span-5 flex gap-4 sm:gap-6 justify-center items-center">
                 <div className="relative rounded-2xl bg-slate-950 p-[5px] shadow-md border border-slate-800 w-[150px] sm:w-[180px]">
                   <div className="relative aspect-[591/1280] w-full overflow-hidden rounded-xl bg-white">
-                    <img
+                    <Image width={591} height={1280} sizes="(max-width: 700px) 38vw, 230px"
                       src="/screens/chillpup-home.jpg"
                       alt="ChillPup home screen showing current signs and routines"
                       className="w-full h-full object-cover"
@@ -325,7 +294,7 @@ export default function ChillPupLanding() {
                 </div>
                 <div className="relative rounded-2xl bg-slate-950 p-[5px] shadow-md border border-slate-800 w-[150px] sm:w-[180px]">
                   <div className="relative aspect-[564/1280] w-full overflow-hidden rounded-xl bg-white">
-                    <img
+                    <Image width={564} height={1280} sizes="(max-width: 700px) 38vw, 230px"
                       src="/screens/chillpup-session.jpg"
                       alt="ChillPup guided calming routine screen"
                       className="w-full h-full object-cover"
@@ -337,11 +306,8 @@ export default function ChillPupLanding() {
 
               {/* Features Column (7 cols) */}
               <div className="lg:col-span-7 flex flex-col justify-center">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-product-accent mb-2">
-                  Application Flow
-                </span>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink mb-8 leading-tight tracking-tight">
-                  What ChillPup helps you do.
+                  Inside the app
                 </h2>
                 <div className="space-y-6">
                   {appFeatures.map((feature, idx) => {
@@ -372,9 +338,6 @@ export default function ChillPupLanding() {
         <section className="py-16 sm:py-20 border-b border-border bg-surface-muted/30" id="principles">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-12">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-product-accent">
-                Product Values
-              </span>
               <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-ink leading-tight tracking-tight">
                 Designed to stay calm and clear.
               </h2>
@@ -433,9 +396,6 @@ export default function ChillPupLanding() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:p-10 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="max-w-2xl">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-product-accent">
-                  Knowledge Base
-                </span>
                 <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
                   ChillPup Behavioral Guides
                 </h2>

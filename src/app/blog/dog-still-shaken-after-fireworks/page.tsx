@@ -1,3 +1,4 @@
+import { GuideHeader } from "@/components/editorial/GuideHeader";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import {
@@ -5,7 +6,6 @@ import {
   CheckCircle2,
   Home,
   ShieldAlert,
-  Sparkles,
   ArrowLeft,
 } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -227,77 +227,26 @@ export default function PostFireworksRecoveryAtHomeArticle() {
       />
       <Header activeItem="Blog" />
 
-      <main className="theme-chillpup min-h-screen bg-canvas text-ink">
+      <main className="theme-chillpup guide-reader">
         <article>
-          <section className="border-b border-border py-14 sm:py-18">
-            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-left">
-                            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-medium text-ink-muted">
-                <a href="/" className="hover:text-ink transition">Home</a>
-                <span aria-hidden="true">/</span>
-                <a href="/chillpup/" className="hover:text-ink transition">ChillPup</a>
-                <span aria-hidden="true">/</span>
-                <a href="/chillpup/guides/" className="hover:text-brand font-semibold transition">Guides</a>
-              </nav>
-<div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-brand shadow-sm">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Fireworks Home Recovery Guide
-              </div>
-              <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                Dog Still Shaken After Fireworks? How to Help Them Recover at Home
-              </h1>
-              <p className="mt-6 text-lg leading-8 text-ink-muted">
-                If your dog is still shaken after fireworks, do not rush straight into the normal walk or a busy household routine. First, make sure the loud noise has fully ended and check whether your dog is showing signs that need veterinary attention.
-              </p>
+          <GuideHeader
+            slug="dog-still-shaken-after-fireworks"
+            photo={{ src: "/media/guides/chillpup-rest-02.webp", alt: "A dog resting quietly at home" }}
+            links={[
+              { href: "#vet-check", label: "When to call a vet" },
+              { href: "#quiet-recovery", label: "Help your dog settle" },
+              { href: "#outside-again", label: "Go outside again" },
+              { href: "#routine-fit", label: "ChillPup routine" },
+              { href: "#faq", label: "Questions" },
+            ]}
+          >
+            If your dog is still shaken after fireworks, first check for pain, injury, breathing trouble, collapse, repeated unsuccessful potty attempts, or severe distress. If no medical red flags are present, keep the environment quiet, let your dog rest in a familiar place, avoid forcing walks or interaction, and wait until they settle indoors before trying outdoor rebuilding.
+          </GuideHeader>
 
-              <ArticlePhoto
-                src="/assets/rest/chillpup-rest-02.jpeg"
-                alt="A dog resting quietly at home"
-                priority={true}
-                variant="heroCompactWide"
-                className="mt-6"
-              />
-
-              <div className="mt-6 space-y-4">
-                <div className="rounded-2xl border border-brand/30 bg-surface p-4 shadow-sm flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
-                      <Home className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div className="text-left">
-                      <p className="text-xs font-bold uppercase tracking-wider text-brand">
-                        ChillPup Routine
-                      </p>
-                      <h3 className="text-base font-extrabold text-ink mt-0.5">
-                        Post-Fireworks Recovery at Home
-                      </h3>
-                    </div>
-                  </div>
-                  <a
-                    href="#chillpup-routine"
-                    className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-hover"
-                  >
-                    View Routine
-                  </a>
-                </div>
-
-                <p className="text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  If your dog is hiding, trembling, pacing, panting, refusing normal contact, or struggling to rest indoors, focus on quiet recovery at home. Keep the environment predictable, reduce pressure, and let them use a familiar safe resting place.
-                </p>
-                <p className="text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  If your dog seems otherwise well and starts to settle indoors, ChillPup’s <strong>Post-Fireworks Recovery at Home</strong> routine helps you choose a short, owner-guided recovery step before you try to rebuild outdoor walks.
-                </p>
-
-                <div className="rounded-2xl border border-brand/20 bg-brand-soft/40 p-5 text-sm leading-6 text-ink">
-                  <strong>Quick answer:</strong> If your dog is still shaken after fireworks, first check for pain, injury, breathing trouble, collapse, repeated unsuccessful potty attempts, or severe distress. If no medical red flags are present, keep the environment quiet, let your dog rest in a familiar place, avoid forcing walks or interaction, and wait until they settle indoors before trying outdoor rebuilding.
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,720px)_320px] lg:justify-center lg:gap-12 lg:px-8 lg:py-16">
+          <div className="frame guide-body">
             <div className="space-y-14 lg:space-y-16">
               <section aria-labelledby="vet-check">
-                <div className="rounded-[28px] border border-amber-500/30 bg-surface-raised p-6 sm:p-8">
+                <div className="guide-safety">
                   <div className="flex items-start gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
                       <ShieldAlert className="h-6 w-6" aria-hidden="true" />
@@ -340,7 +289,7 @@ export default function PostFireworksRecoveryAtHomeArticle() {
                 </p>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                   {indoorSigns.map((sign) => (
-                    <li key={sign} className="flex gap-3 rounded-2xl border border-border/70 bg-surface p-4 text-sm leading-6 text-ink-muted shadow-sm">
+                    <li key={sign} className="flex gap-3 guide-row text-sm leading-6 text-ink-muted">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
                       <span>{sign}</span>
                     </li>
@@ -360,7 +309,7 @@ export default function PostFireworksRecoveryAtHomeArticle() {
                 </p>
                 <div className="mt-6 space-y-4 lg:hidden">
                   {avoidItems.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <div key={item.title} className="guide-row">
                       <h3 className="text-base font-extrabold text-ink">{item.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">{item.text}</p>
                     </div>
@@ -377,7 +326,7 @@ export default function PostFireworksRecoveryAtHomeArticle() {
               </section>
 
               <ArticlePhoto
-                src="/assets/human-interaction/chillpup-human-petting-1.jpg"
+                src="/media/guides/chillpup-human-petting-1.webp"
                 alt="A person gently petting a calm dog at home"
                 caption="Stay close, calm, and predictable instead of forcing interaction."
                 aspect="portrait"
@@ -393,7 +342,7 @@ export default function PostFireworksRecoveryAtHomeArticle() {
                 </blockquote>
                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:hidden">
                   {recoverySteps.map((step) => (
-                    <div key={step.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <div key={step.title} className="guide-row">
                       <h3 className="text-base font-extrabold text-ink">{step.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">{step.text}</p>
                     </div>
@@ -412,7 +361,7 @@ export default function PostFireworksRecoveryAtHomeArticle() {
               </section>
 
               <ArticlePhoto
-                src="/assets/rest/chillpup-rest-01.jpeg"
+                src="/media/guides/chillpup-rest-01.webp"
                 alt="A dog resting in a calm indoor space"
                 caption="Recovery can start with a quiet place and less pressure."
                 aspect="wide"
@@ -452,7 +401,7 @@ export default function PostFireworksRecoveryAtHomeArticle() {
                 <p className="mt-4 text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
                   Rebuilding structure depends entirely on what stage of the event you are currently navigating. Match your immediate situation to the correct path below:
                 </p>
-                <div className="mt-6 overflow-hidden rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 overflow-hidden guide-panel">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead className="bg-surface-muted text-ink">
                       <tr>
@@ -492,7 +441,7 @@ export default function PostFireworksRecoveryAtHomeArticle() {
                 <h2 id="faq" className="text-3xl font-extrabold text-ink">
                   Frequently Asked Questions
                 </h2>
-                <div className="mt-6 divide-y divide-border rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 divide-y divide-border guide-panel">
                   <FaqItem title="Why is my dog still shaken after fireworks?">
                     <p>Loud, unpredictable bangs can leave a dog on alert even after the noise stops. The doorway, windows, evening sounds, and normal household movement may still feel harder for them until they settle again.</p>
                   </FaqItem>

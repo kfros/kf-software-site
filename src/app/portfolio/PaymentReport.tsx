@@ -79,20 +79,19 @@ export function PaymentReport({ lang }: { lang: Language }) {
 
   return (
     <section className="tabular-nums" aria-label={t.invoice + " " + invoice.number}>
-      <div className="flex flex-wrap justify-between gap-2 border-t border-border pt-5 text-sm">
+      <div className="payment-heading text-sm">
         <p className="font-semibold">{t.invoice} {invoice.number} · {money(invoice.amount)}</p>
         <p className="text-ink-muted">{t.asOf} {invoice.asOf}</p>
       </div>
-      <div role="group" aria-label={t.cases} className="mt-4 grid grid-cols-3 gap-1 border-b border-border sm:flex sm:gap-8">
+      <div role="group" aria-label={t.cases} className="case-controls">
         {scenarios.map((item) => (
           <button type="button" key={item.name} aria-pressed={item.name === name}
-            className="min-h-12 border-b-2 border-transparent py-2 text-sm font-semibold text-ink-muted hover:text-brand aria-pressed:border-brand aria-pressed:text-brand sm:text-base"
             onClick={() => { setScenario(item); setReplayed(false); }}>
             {t[item.name as Scenario][0]}
           </button>
         ))}
       </div>
-      <div aria-live="polite" aria-atomic="true">
+      <div className="balance-result" aria-live="polite" aria-atomic="true">
         <div className="grid items-center gap-4 py-6 md:grid-cols-[40%_1fr] md:gap-8">
           <div>
             <p className="text-sm font-semibold text-ink-muted">{t.balance}</p>
@@ -136,7 +135,7 @@ export function PaymentReport({ lang }: { lang: Language }) {
         </tbody>
       </table>
       <p className="mt-3 text-sm text-ink-muted">{t.rows}</p>
-      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold">
+      <div className="case-files text-sm font-semibold">
         <button type="button" onClick={() => setReplayed(!replayed)}
           className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-on-brand hover:bg-brand-hover">
           <RotateCw aria-hidden="true" size={16} /> {replayed ? t.reset : t.again}

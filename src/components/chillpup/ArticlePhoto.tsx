@@ -47,13 +47,13 @@ export function ArticlePhoto({
 
     const aspectClass = aspect || defaultAspect;
     const fitClass = fit === "contain" ? "object-contain" : "object-cover";
-    const bgClass = fit === "contain" ? "bg-slate-50/70" : "";
+    const bgClass = fit === "contain" ? "bg-surface-muted" : "";
 
     return (
       <figure
-        className={`w-fit max-w-full mx-auto rounded-[24px] border border-[#DCEFE8] bg-white p-2 shadow-sm ${frameClassName} ${className}`}
+        className={`w-fit max-w-full mx-auto ${frameClassName} ${className}`}
       >
-        <div className={`relative overflow-hidden rounded-[18px] max-w-full ${aspectClass} ${heightClasses} ${bgClass}`}>
+        <div className={`relative overflow-hidden max-w-full ${aspectClass} ${heightClasses} ${bgClass}`}>
           <Image
             src={src}
             alt={alt}
@@ -87,9 +87,9 @@ export function ArticlePhoto({
 
   return (
     <figure
-      className={`bg-white rounded-[28px] border border-[#DCEFE8] p-3 shadow-sm ${widthClass} ${frameClassName} ${className}`}
+      className={`article-photo ${widthClass} ${frameClassName} ${className}`}
     >
-      <div className={`relative overflow-hidden rounded-[20px] ${defaultAspect} ${wrapperClass}`}>
+      <div className={`relative overflow-hidden ${defaultAspect} ${wrapperClass}`}>
         <Image
           src={src}
           alt={alt}

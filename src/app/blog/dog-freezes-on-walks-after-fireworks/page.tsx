@@ -1,11 +1,10 @@
+import { GuideHeader } from "@/components/editorial/GuideHeader";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
-  Footprints,
   ShieldAlert,
-  Sparkles,
   ArrowLeft,
 } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -247,74 +246,23 @@ export default function PostFireworksWalkRebuildArticle() {
       />
       <Header activeItem="Blog" />
 
-      <main className="theme-chillpup min-h-screen bg-canvas text-ink">
+      <main className="theme-chillpup guide-reader">
         <article>
-          <section className="border-b border-border py-14 sm:py-18">
-            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-left">
-                            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-medium text-ink-muted">
-                <a href="/" className="hover:text-ink transition">Home</a>
-                <span aria-hidden="true">/</span>
-                <a href="/chillpup/" className="hover:text-ink transition">ChillPup</a>
-                <span aria-hidden="true">/</span>
-                <a href="/chillpup/guides/" className="hover:text-brand font-semibold transition">Guides</a>
-              </nav>
-<div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-brand shadow-sm">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Fireworks Recovery Guide
-              </div>
-              <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                Dog Scared to Go Outside After Fireworks? What to Do First
-              </h1>
-              <p className="mt-6 text-lg leading-8 text-ink-muted">
-                If your dog is scared to go outside after fireworks, do not start by dragging them through the usual walk. First, check whether the noise is fully over and whether your dog has settled indoors.
-              </p>
+          <GuideHeader
+            slug="dog-freezes-on-walks-after-fireworks"
+            photo={{ src: "/media/guides/chillpup-door-sitting.webp", alt: "A small dog sitting near a door before going outside" }}
+            links={[
+              { href: "#vet-help", label: "When to call a vet" },
+              { href: "#first-attempt", label: "Try the next walk" },
+              { href: "#progress", label: "Signs of progress" },
+              { href: "#routine-fit", label: "ChillPup routine" },
+              { href: "#faq", label: "Questions" },
+            ]}
+          >
+            If your dog is scared to go outside after fireworks, wait until the noise is over and your dog has settled indoors. Do not force the usual route. Start with a tiny daylight step near a familiar exit, keep the leash loose, and turn back before panic builds.
+          </GuideHeader>
 
-              <ArticlePhoto
-                src="/assets/door/chillpup-door-sitting.jpg"
-                alt="A small dog sitting near a door before going outside"
-                priority={true}
-                variant="heroCompactPortrait"
-                className="mt-6"
-              />
-
-              <div className="mt-6 space-y-4">
-                <div className="rounded-2xl border border-brand/30 bg-surface p-4 shadow-sm flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
-                      <Footprints className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div className="text-left">
-                      <p className="text-xs font-bold uppercase tracking-wider text-brand">
-                        ChillPup Routine
-                      </p>
-                      <h3 className="text-base font-extrabold text-ink mt-0.5">
-                        Post-Fireworks Walk Rebuild
-                      </h3>
-                    </div>
-                  </div>
-                  <a
-                    href="#chillpup-routine"
-                    className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-hover"
-                  >
-                    View Routine
-                  </a>
-                </div>
-
-                <p className="text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  If your dog is still hiding, trembling, pacing, panting, or refusing normal contact indoors, focus on quiet recovery at home. Outdoor rebuilding can wait. If your dog is calm indoors but freezes at the door or turns back outside, make the first outdoor step much smaller: a doorway pause, a short sniff near the building, or a calm turn-back before they panic.
-                </p>
-                <p className="text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  For dogs who are settled indoors but hesitant outside after fireworks, ChillPup’s <strong>Post-Fireworks Walk Rebuild</strong> routine helps you plan a tiny first outdoor step without forcing the usual walk.
-                </p>
-
-                <div className="rounded-2xl border border-brand/20 bg-brand-soft/40 p-5 text-sm leading-6 text-ink">
-                  <strong>Quick answer:</strong> If your dog is scared to go outside after fireworks, wait until the noise is over and your dog has settled indoors. Do not force the usual route. Start with a tiny daylight step near a familiar exit, keep the leash loose, and turn back before panic builds.
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,720px)_320px] lg:justify-center lg:gap-12 lg:px-8 lg:py-16">
+          <div className="frame guide-body">
             <div className="space-y-14 lg:space-y-16">
               <section aria-labelledby="stage">
                 <h2 id="stage" className="text-3xl font-extrabold text-ink">
@@ -324,7 +272,7 @@ export default function PostFireworksWalkRebuildArticle() {
                   Do not try to rebuild the walk during active fireworks or while your dog is still visibly unsettled indoors. Use this table to determine your first step:
                 </p>
 
-                <div className="mt-6 overflow-hidden rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 overflow-hidden guide-panel">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead className="bg-surface-muted text-ink">
                       <tr>
@@ -345,7 +293,7 @@ export default function PostFireworksWalkRebuildArticle() {
               </section>
 
               <section aria-labelledby="vet-help">
-                <div className="rounded-[28px] border border-amber-500/30 bg-surface-raised p-6 sm:p-8">
+                <div className="guide-safety">
                   <div className="flex items-start gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
                       <ShieldAlert className="h-6 w-6" aria-hidden="true" />
@@ -385,7 +333,7 @@ export default function PostFireworksWalkRebuildArticle() {
 
                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:hidden">
                   {reasons.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <div key={item.title} className="guide-row">
                       <h3 className="text-base font-extrabold text-ink">{item.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">
                         {item.text}
@@ -429,7 +377,7 @@ export default function PostFireworksWalkRebuildArticle() {
 
                 <div className="mt-6 space-y-4 lg:hidden">
                   {avoidItems.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <div key={item.title} className="guide-row">
                       <h3 className="text-base font-extrabold text-ink">{item.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">{item.text}</p>
                     </div>
@@ -459,7 +407,7 @@ export default function PostFireworksWalkRebuildArticle() {
 
                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:hidden">
                   {tinySteps.map((step) => (
-                    <div key={step.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <div key={step.title} className="guide-row">
                       <h3 className="text-base font-extrabold text-ink">{step.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">{step.text}</p>
                     </div>
@@ -479,7 +427,7 @@ export default function PostFireworksWalkRebuildArticle() {
               </section>
 
               <ArticlePhoto
-                src="/assets/door/chillpup-door-looking-up.jpg"
+                src="/media/guides/chillpup-door-looking-up.webp"
                 alt="A dog near the door looking up toward its owner"
                 caption="After fireworks, start with a small, predictable step instead of forcing the usual walk."
                 aspect="wide"
@@ -510,7 +458,7 @@ export default function PostFireworksWalkRebuildArticle() {
               </section>
 
               <ArticlePhoto
-                src="/assets/walk-day/chillpup-walk-day-sniffing.jpg"
+                src="/media/guides/chillpup-walk-day-sniffing.webp"
                 alt="A dog calmly sniffing grass during a short walk"
                 caption="Letting the dog sniff can make the outside feel less pressured."
                 aspect="wide"
@@ -522,7 +470,7 @@ export default function PostFireworksWalkRebuildArticle() {
                   Which ChillPup Routine Fits This Moment?
                 </h2>
 
-                <div className="mt-6 overflow-hidden rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 overflow-hidden guide-panel">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead className="bg-surface-muted text-ink">
                       <tr>
@@ -563,7 +511,7 @@ export default function PostFireworksWalkRebuildArticle() {
                 <h2 id="faq" className="text-3xl font-extrabold text-ink">
                   Frequently Asked Questions
                 </h2>
-                <div className="mt-6 divide-y divide-border rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 divide-y divide-border guide-panel">
                   <FaqItem title="Why is my dog scared to go outside after fireworks?">
                     <p>Loud, unpredictable bangs can make the next outdoor attempt feel unsafe to the dog. They may connect the doorway, street, or usual route with the place where the scary noise happened.</p>
                   </FaqItem>

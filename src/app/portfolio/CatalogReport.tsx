@@ -53,17 +53,18 @@ export function CatalogReport({ lang, records }: { lang: Language; records: Cata
 
   return (
     <section aria-label={pl ? "Wynik walidacji" : "Validation results"}>
-      <div className="flex flex-wrap gap-x-8 gap-y-2 border-y border-border py-5 text-sm font-medium sm:text-base">
-        <p><b className="mr-1 text-2xl">{records.length}</b> {pl ? "rekordów" : "records"}</p>
-        <p className="text-success"><b className="mr-1 text-2xl">{ready}</b> {pl ? "do importu" : "ready"}</p>
-        <p className="text-danger"><b className="mr-1 text-2xl">{records.length - ready}</b> {pl ? "do poprawy" : "rejected"}</p>
+      <div className="case-stats">
+        <p><strong>{records.length}</strong><span>{pl ? "Rekordy w pliku" : "Source records"}</span></p>
+        <p><strong className="text-success">{ready}</strong><span>{pl ? "Gotowe do importu" : "Ready to import"}</span></p>
+        <p><strong className="text-danger">{records.length - ready}</strong><span>{pl ? "Do poprawy" : "Rejected rows"}</span></p>
       </div>
-      <h2 className="mt-6 font-bold">{pl ? "Wybierz wiersz z pliku dostawcy" : "Choose a source line"}</h2>
+      <div className="line-inspector"><div>
+      <h2 id="line-label">{pl ? "Wybierz wiersz z pliku dostawcy" : "Choose a source line"}</h2>
       <p className="mt-1 text-sm leading-relaxed text-ink-muted">
         {pl ? "Wiersz 1 to nagłówek, a wiersz 4 jest pusty. Porównaj ceny w wierszach 10 i 11."
             : "Line 1 is the header and line 4 is blank. Try comparing the prices on lines 10 and 11."}
       </p>
-      <div className="my-4 grid grid-cols-7 gap-1 sm:gap-2 md:grid-cols-[repeat(14,minmax(0,1fr))]">
+      <div className="line-picker" role="group" aria-labelledby="line-label">
         {records.map((row) => {
           const Icon = row.error ? TriangleAlert : Check;
           const status = row.error ? (pl ? "Do poprawy" : "Rejected") : (pl ? "Do importu" : "Ready");
@@ -78,7 +79,7 @@ export function CatalogReport({ lang, records }: { lang: Language; records: Cata
           );
         })}
       </div>
-      <div className="border border-border bg-surface p-4 sm:p-6" aria-live="polite" aria-atomic="true">
+      </div><div className="catalog-output" aria-live="polite" aria-atomic="true">
         <h3 className="text-sm font-bold text-ink-muted">supplier-export.csv · {pl ? "wiersz" : "line"} {selected.line}</h3>
         <code className="mt-2 block whitespace-pre-wrap text-sm [overflow-wrap:anywhere]">{selected.source}</code>
         <h3 className={`mt-5 border-t border-border pt-4 text-sm font-bold ${selected.error ? "text-danger" : "text-success"}`}>
@@ -87,7 +88,8 @@ export function CatalogReport({ lang, records }: { lang: Language; records: Cata
         <code className="mt-2 block whitespace-pre-wrap text-sm [overflow-wrap:anywhere]">{selected.output}</code>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-muted">{note}</p>
       </div>
-      <div className="mt-5 flex flex-wrap gap-x-6 gap-y-1">
+      </div>
+      <div className="case-files">
         {downloads.map(([file, label]) => (
           <a key={file} download={file} href={`/samples/catalog/${file}`}
             className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:underline">

@@ -1,10 +1,9 @@
+import { GuideHeader } from "@/components/editorial/GuideHeader";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
-  Footprints,
-  Moon,
   ShieldAlert,
   ArrowLeft,
 } from "lucide-react";
@@ -186,74 +185,26 @@ export default function NightWalkConfidenceArticle() {
       />
       <Header activeItem="Blog" />
 
-      <main className="theme-chillpup min-h-screen bg-canvas text-ink">
+      <main className="theme-chillpup guide-reader">
         <article>
-          <section className="border-b border-border py-14 sm:py-18">
-            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-left">
-                            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-medium text-ink-muted">
-                <a href="/" className="hover:text-ink transition">Home</a>
-                <span aria-hidden="true">/</span>
-                <a href="/chillpup/" className="hover:text-ink transition">ChillPup</a>
-                <span aria-hidden="true">/</span>
-                <a href="/chillpup/guides/" className="hover:text-brand font-semibold transition">Guides</a>
-              </nav>
-<div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-brand shadow-sm">
-                <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                Walk Fear Guide
-              </div>
-              <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                Dog Scared of Night Walks? Gentle Ways to Make Evening Walks Easier
-              </h1>
-              <p className="mt-6 text-lg leading-8 text-ink-muted">
-                If a dog walks normally during the day but freezes, plants their feet, or refuses the evening route, check for sudden vision or health issues first. If health concerns are cleared, stop pulling them forward. Make the route shorter, brighter, and let them turn back early.
-              </p>
+          <GuideHeader
+            slug="dog-suddenly-scared-of-night-walks"
+            photo={{ src: "/media/guides/chillpup-walk-night-observing.webp", alt: "A dog pausing outside during an evening walk" }}
+            links={[
+              { href: "#health-safety", label: "Health and safety" },
+              { href: "#tonight", label: "Plan tonight’s walk" },
+              { href: "#success", label: "Signs of progress" },
+              { href: "#routine-fit", label: "ChillPup routine" },
+              { href: "#faq", label: "Questions" },
+            ]}
+          >
+            If your dog walks normally by day but freezes at night, check for pain, vision changes, unsafe lighting, traffic, and route hazards first. If no red flags are present, make evening walks shorter, brighter, and more familiar.
+          </GuideHeader>
 
-              <ArticlePhoto
-                src="/assets/walk-night/chillpup-walk-night-observing.jpg"
-                alt="A dog pausing outside during an evening walk"
-                priority={true}
-                variant="heroCompactPortrait"
-                className="mt-6"
-              />
-
-              <div className="mt-6 space-y-4">
-                <div className="rounded-2xl border border-brand/30 bg-surface p-4 shadow-sm flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
-                      <Footprints className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div className="text-left">
-                      <p className="text-xs font-bold uppercase tracking-wider text-brand">
-                        ChillPup Routine
-                      </p>
-                      <h3 className="text-base font-extrabold text-ink mt-0.5">
-                        Night Walk Confidence
-                      </h3>
-                    </div>
-                  </div>
-                  <a
-                    href="#chillpup-routine"
-                    className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-hover"
-                  >
-                    View Routine
-                  </a>
-                </div>
-
-                <p className="text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  When a dog walks fine during the day but stops at the doorway or scans the street anxiously at dark, the environment is likely the trigger. Night changes how things look, sound, and smell. For dogs who seem otherwise well and mainly struggle with the evening route, ChillPup’s <strong>Night Walk Confidence</strong> routine gives you a practical way to choose a smaller, calmer first step before you head out tonight.
-                </p>
-
-                <div className="rounded-2xl border border-brand/20 bg-brand-soft/40 p-5 text-sm leading-6 text-ink">
-                  <strong>Quick answer:</strong> If your dog walks normally by day but freezes at night, check for pain, vision changes, unsafe lighting, traffic, and route hazards first. If no red flags are present, make evening walks shorter, brighter, and more familiar.
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,720px)_320px] lg:justify-center lg:gap-12 lg:px-8 lg:py-16">
+          <div className="frame guide-body">
             <div className="space-y-14 lg:space-y-16">
               <section aria-labelledby="health-safety">
-                <div className="rounded-[28px] border border-amber-500/30 bg-surface-raised p-6 sm:p-8">
+                <div className="guide-safety">
                   <div className="flex items-start gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
                       <ShieldAlert className="h-6 w-6" aria-hidden="true" />
@@ -297,7 +248,7 @@ export default function NightWalkConfidenceArticle() {
 
                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:hidden">
                   {nightChanges.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <div key={item.title} className="guide-row">
                       <h3 className="text-base font-extrabold text-ink">{item.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">{item.text}</p>
                     </div>
@@ -321,7 +272,7 @@ export default function NightWalkConfidenceArticle() {
 
                 <div className="mt-6 space-y-4 lg:hidden">
                   {freezeSteps.map((step) => (
-                    <div key={step.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <div key={step.title} className="guide-row">
                       <h3 className="text-base font-extrabold text-ink">{step.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">{step.text}</p>
                     </div>
@@ -339,7 +290,7 @@ export default function NightWalkConfidenceArticle() {
               </section>
 
               <ArticlePhoto
-                src="/assets/walk-night/chillpup-walk-night-waiting.jpg"
+                src="/media/guides/chillpup-walk-night-waiting.webp"
                 alt="A dog waiting calmly during a night walk"
                 caption="Pausing can help a dog gather information before moving on."
                 aspect="portrait"
@@ -356,7 +307,7 @@ export default function NightWalkConfidenceArticle() {
 
                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:hidden">
                   {tonightSteps.map((step) => (
-                    <div key={step.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <div key={step.title} className="guide-row">
                       <h3 className="text-base font-extrabold text-ink">{step.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">{step.text}</p>
                     </div>
@@ -382,7 +333,7 @@ export default function NightWalkConfidenceArticle() {
               </section>
 
               <ArticlePhoto
-                src="/assets/walk-night/chillpup-walk-night-sniffing.jpg"
+                src="/media/guides/chillpup-walk-night-sniffing.webp"
                 alt="A dog sniffing grass during a night walk"
                 caption="Sniffing is still useful at night when the route feels different."
                 aspect="portrait"
@@ -417,7 +368,7 @@ export default function NightWalkConfidenceArticle() {
                   Which ChillPup Routine Fits Your Situation?
                 </h2>
 
-                <div className="mt-6 overflow-hidden rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 overflow-hidden guide-panel">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead className="bg-surface-muted text-ink">
                       <tr>
@@ -456,7 +407,7 @@ export default function NightWalkConfidenceArticle() {
                 <h2 id="faq" className="text-3xl font-extrabold text-ink">
                   Frequently Asked Questions
                 </h2>
-                <div className="mt-6 divide-y divide-border rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 divide-y divide-border guide-panel">
                   <FaqItem title="Why is my dog only scared to walk at night?">
                     <p>Night changes the visual landscape and acoustics. Lower visibility turns normal objects into strange shapes, moving shadows appear from streetlights, and sudden noises feel much louder without daytime background noise.</p>
                   </FaqItem>

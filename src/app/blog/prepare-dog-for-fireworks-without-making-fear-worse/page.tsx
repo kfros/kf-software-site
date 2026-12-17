@@ -1,11 +1,10 @@
+import { GuideHeader } from "@/components/editorial/GuideHeader";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
   ShieldAlert,
-  Sparkles,
-  Volume2,
   ArrowLeft,
 } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -276,76 +275,23 @@ export default function FireworksPrepArticle() {
       <ArticleJsonLd title={title} description={description} url={url} faqs={faqs} />
       <Header activeItem="Blog" />
 
-      <main className="theme-chillpup min-h-screen bg-canvas text-ink">
+      <main className="theme-chillpup guide-reader">
         <article>
-          <section className="border-b border-border py-14 sm:py-18">
-            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-left">
-                            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-medium text-ink-muted">
-                <a href="/" className="hover:text-ink transition">Home</a>
-                <span aria-hidden="true">/</span>
-                <a href="/chillpup/" className="hover:text-ink transition">ChillPup</a>
-                <span aria-hidden="true">/</span>
-                <a href="/chillpup/guides/" className="hover:text-brand font-semibold transition">Guides</a>
-              </nav>
-<div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-brand shadow-sm">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Fireworks Calm-Day Prep Guide
-              </div>
-              <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                {title}
-              </h1>
-              <p className="mt-6 text-lg leading-8 text-ink-muted">
-                If you want to prepare your dog for fireworks, do not wait until the first bang to start experimenting. The safest preparation happens on a calm day, when your dog is relaxed and the house is quiet.
-              </p>
+          <GuideHeader
+            slug="prepare-dog-for-fireworks-without-making-fear-worse"
+            photo={{ src: "/media/guides/chillpup-human-feeding.webp", alt: "A dog calmly taking a treat from a person" }}
+            links={[
+              { href: "#extra-help", label: "When to get help" },
+              { href: "#potty-walks", label: "Plan potty breaks" },
+              { href: "#calm-day-plan", label: "Prepare at home" },
+              { href: "#after-fireworks", label: "After the fireworks" },
+              { href: "#faq", label: "Questions" },
+            ]}
+          >
+            To prepare your dog for fireworks, use a calm day to set up a quiet resting place, practice short low-pressure routines, secure doors and windows, plan potty timing, and decide what you will do when noise starts. Do not play fireworks recordings, force exposure, or wait until your dog is already panicking to start a new plan.
+          </GuideHeader>
 
-              <ArticlePhoto
-                src="/assets/human-interaction/chillpup-human-feeding.jpg"
-                alt="A dog calmly taking a treat from a person"
-                priority={true}
-                variant="heroCompactPortrait"
-                fit="contain"
-                aspect="aspect-[3/4]"
-                className="mt-6"
-              />
-
-              <div className="mt-6 space-y-4">
-                <div className="rounded-2xl border border-brand/30 bg-surface p-4 shadow-sm flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
-                      <Volume2 className="h-6 w-6" aria-hidden="true" />
-                    </div>
-                    <div className="text-left">
-                      <p className="text-xs font-bold uppercase tracking-wider text-brand">
-                        ChillPup Routine
-                      </p>
-                      <h3 className="text-base font-extrabold text-ink mt-0.5">
-                        Fireworks Prep: Calm-Day Practice
-                      </h3>
-                    </div>
-                  </div>
-                  <a
-                    href="#chillpup-routine"
-                    className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-hover"
-                  >
-                    View Routine
-                  </a>
-                </div>
-
-                <p className="text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  Start by planning where your dog can rest, how you will reduce pressure, and what you will do when the noise begins. Avoid last-minute sound exposure, forced walks, or testing whether your dog is over their fear.
-                </p>
-                <p className="text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  If your dog seems otherwise well and you are preparing before a predictable fireworks event, ChillPup’s <strong>Fireworks Prep: Calm-Day Practice</strong> routine helps you set up a short, owner-guided plan before the noisy day arrives.
-                </p>
-
-                <div className="rounded-2xl border border-brand/20 bg-brand-soft/40 p-5 text-sm leading-6 text-ink">
-                  <strong>Quick answer:</strong> To prepare your dog for fireworks, use a calm day to set up a quiet resting place, practice short low-pressure routines, secure doors and windows, plan potty timing, and decide what you will do when noise starts. Do not play fireworks recordings, force exposure, or wait until your dog is already panicking to start a new plan.
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,720px)_320px] lg:justify-center lg:gap-12 lg:px-8 lg:py-16">
+          <div className="frame guide-body">
             <div className="space-y-14 lg:space-y-16">
               <section aria-labelledby="start-before">
                 <h2 id="start-before" className="text-3xl font-extrabold text-ink">
@@ -366,7 +312,7 @@ export default function FireworksPrepArticle() {
               </section>
 
               <section aria-labelledby="extra-help">
-                <div className="rounded-[28px] border border-amber-500/30 bg-surface-raised p-6 sm:p-8">
+                <div className="guide-safety">
                   <div className="flex items-start gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
                       <ShieldAlert className="h-6 w-6" aria-hidden="true" />
@@ -413,7 +359,7 @@ export default function FireworksPrepArticle() {
                 </p>
                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:hidden">
                   {outdoorSteps.map((step) => (
-                    <div key={step.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <div key={step.title} className="guide-row">
                       <h3 className="text-base font-extrabold text-ink">{step.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">{step.text}</p>
                     </div>
@@ -453,7 +399,7 @@ export default function FireworksPrepArticle() {
                 </p>
                 <ol className="mt-6 space-y-4">
                   {prepPlan.map((step, index) => (
-                    <li key={step.title} className="flex gap-4 rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <li key={step.title} className="flex gap-4 guide-row">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-extrabold text-brand">
                         {index + 1}
                       </span>
@@ -469,7 +415,7 @@ export default function FireworksPrepArticle() {
               </section>
 
               <ArticlePhoto
-                src="/assets/human-interaction/chillpup-human-petting-2.jpg"
+                src="/media/guides/chillpup-human-petting-2.webp"
                 alt="A dog receiving a small treat during calm practice"
                 caption="Practice rewards on calm days, before the loud event starts."
                 aspect="portrait"
@@ -489,7 +435,7 @@ export default function FireworksPrepArticle() {
               </section>
 
               <ArticlePhoto
-                src="/assets/rest/chillpup-rest-02.jpeg"
+                src="/media/guides/chillpup-rest-02.webp"
                 alt="A dog resting quietly at home"
                 caption="Prepare the calm place before fireworks begin."
                 aspect="wide"
@@ -525,7 +471,7 @@ export default function FireworksPrepArticle() {
                 <p className="mt-4 text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
                   Rebuilding a calm routine depends entirely on where you are in relation to the noise event. Match your current situation below:
                 </p>
-                <div className="mt-6 overflow-hidden rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 overflow-hidden guide-panel">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead className="bg-surface-muted text-ink">
                       <tr>
@@ -565,7 +511,7 @@ export default function FireworksPrepArticle() {
                 <h2 id="faq" className="text-3xl font-extrabold text-ink">
                   Frequently Asked Questions
                 </h2>
-                <div className="mt-6 divide-y divide-border rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 divide-y divide-border guide-panel">
                   {faqs.map((faq) => (
                     <FaqItem key={faq.question} title={faq.question}>
                       <p>{faq.answer}</p>
@@ -649,7 +595,7 @@ function ListSection({
       </p>
       <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:hidden">
         {items.map((item) => (
-          <div key={item.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+          <div key={item.title} className="guide-row">
             <h3 className="text-base font-extrabold text-ink">{item.title}</h3>
             <p className="mt-2 text-sm leading-6 text-ink-muted">{item.text}</p>
           </div>
