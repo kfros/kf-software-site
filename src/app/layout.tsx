@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import "./studio.css";
+import "./editorial.css";
+import "./cases.css";
 import { brandIdentity, heroContent } from "./content";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { MicrosoftClarity } from "@/components/analytics/MicrosoftClarity";
@@ -36,7 +39,7 @@ const themeBootstrapScript = `(function() {
 export const metadata: Metadata = {
   metadataBase: new URL("https://kf-software.com"),
   title: {
-    default: "KF Software — Small software for real-world problems",
+    default: "KF Software — Data tools, .NET development and apps",
     template: "%s | KF Software",
   },
   description: heroContent.subheading,
@@ -55,7 +58,7 @@ export const metadata: Metadata = {
     canonical: "https://kf-software.com/",
   },
   openGraph: {
-    title: "KF Software — Small software for real-world problems",
+    title: "KF Software — Data tools, .NET development and apps",
     description: heroContent.subheading,
     url: "https://kf-software.com/",
     siteName: brandIdentity.logoText,
@@ -64,7 +67,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "KF Software — Small software for real-world problems",
+    title: "KF Software — Data tools, .NET development and apps",
     description: heroContent.subheading,
   },
   robots: {

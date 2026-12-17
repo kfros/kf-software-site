@@ -126,11 +126,10 @@ export function ExhibitorReport({ lang }: { lang: Language }) {
 
       <h2 id="decision" className="mt-6 text-xl font-bold tracking-tight sm:text-2xl">{t.question}</h2>
       <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">{t.hint}</p>
-      <div role="group" aria-labelledby="decision" className="mt-4 grid grid-cols-3 gap-1.5 sm:gap-3">
+      <div role="group" aria-labelledby="decision" className="case-controls">
         {scenarios.map((option) => (
           <button key={option.confirmedId} type="button" aria-pressed={option === scenario}
-            onClick={() => { setScenario(option); setReplayed(false); }}
-            className="min-h-16 rounded-lg border border-border bg-surface px-1 py-2 text-sm font-semibold hover:border-brand focus-visible:outline-offset-2 aria-pressed:border-brand aria-pressed:bg-brand-soft aria-pressed:text-brand aria-pressed:ring-1 aria-pressed:ring-brand sm:text-base">
+            onClick={() => { setScenario(option); setReplayed(false); }}>
             {t.choices[decisionFor(option)]}
             {option.confirmedId && <code className="block text-xs sm:ml-2 sm:inline sm:text-sm">{option.confirmedId}</code>}
           </button>
@@ -179,7 +178,7 @@ export function ExhibitorReport({ lang }: { lang: Language }) {
         </tbody>
       </table>
       <p className="mt-3 text-sm text-ink-muted">{t.note}</p>
-      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold">
+      <div className="case-files text-sm font-semibold">
         <button type="button" aria-expanded={replayed} aria-controls="replay" onClick={() => setReplayed(!replayed)}
           className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-on-brand hover:bg-brand-hover">
           <RotateCw aria-hidden="true" size={16} /> {replayed ? t.hide : t.replay}

@@ -66,9 +66,9 @@ export const publicPillars = [
 export const navigationLinks: NavigationLink[] = primaryNavigation;
 
 export const heroContent = {
-  heading: "Small software for real-world problems.",
+  heading: "Data imports and payment reconciliation",
   subheading:
-    "We build small software products from idea to launch: web apps, mobile apps, automation tools, and niche utilities.",
+    "I build .NET and PowerShell tools for moving records between spreadsheets, databases and CRMs. The examples below show how I handle duplicate payments, conflicting prices and missing IDs.",
   ctaPrimary: { label: "Explore products", href: "#products" },
   ctaSecondary: { label: "Contact us", href: "#contact" },
   badges: [

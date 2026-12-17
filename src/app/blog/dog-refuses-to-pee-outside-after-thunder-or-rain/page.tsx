@@ -1,10 +1,9 @@
+import { GuideHeader } from "@/components/editorial/GuideHeader";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
-  CloudRain,
-  Droplets,
   ShieldAlert,
   ArrowLeft,
 } from "lucide-react";
@@ -192,74 +191,26 @@ export default function RainPottyConfidenceArticle() {
       />
       <Header activeItem="Blog" />
 
-      <main className="theme-chillpup min-h-screen bg-canvas text-ink">
+      <main className="theme-chillpup guide-reader">
         <article>
-          <section className="border-b border-border py-14 sm:py-18">
-            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-left">
-                            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-medium text-ink-muted">
-                <a href="/" className="hover:text-ink transition">Home</a>
-                <span aria-hidden="true">/</span>
-                <a href="/chillpup/" className="hover:text-ink transition">ChillPup</a>
-                <span aria-hidden="true">/</span>
-                <a href="/chillpup/guides/" className="hover:text-brand font-semibold transition">Guides</a>
-              </nav>
-<div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-brand shadow-sm">
-                <CloudRain className="h-3.5 w-3.5" aria-hidden="true" />
-                Weather Potty Guide
-              </div>
-              <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                Dog Won’t Pee in the Rain? What’s Normal and When to Call a Vet
-              </h1>
-              <p className="mt-6 text-lg leading-8 text-ink-muted">
-                If your dog avoids peeing in the rain but seems fine otherwise, wet weather may simply be making the potty break harder. Start with a short, sheltered potty attempt and avoid forcing them. However, if your dog cannot pass urine, strains, or shows signs of discomfort, contact your veterinarian.
-              </p>
+          <GuideHeader
+            slug="dog-refuses-to-pee-outside-after-thunder-or-rain"
+            photo={{ src: "/media/guides/chillpup-door-preparing.webp", alt: "A dog near the door on a leash before going outside" }}
+            links={[
+              { href: "#weather-check", label: "Check symptoms" },
+              { href: "#rainy-plan", label: "Plan a potty break" },
+              { href: "#progress", label: "Signs of progress" },
+              { href: "#routine-fit", label: "ChillPup routine" },
+              { href: "#faq", label: "Questions" },
+            ]}
+          >
+            If your dog will not pee in the rain but seems otherwise well, use a short, sheltered potty attempt close to the door. If your dog strains, cannot urinate, seems painful, or has repeated unexplained accidents, contact your veterinarian.
+          </GuideHeader>
 
-              <ArticlePhoto
-                src="/assets/door/chillpup-door-preparing.jpg"
-                alt="A dog near the door on a leash before going outside"
-                priority={true}
-                variant="heroCompactPortrait"
-                className="mt-6"
-              />
-
-              <div className="mt-6 space-y-4">
-                <div className="rounded-2xl border border-brand/30 bg-surface p-4 shadow-sm flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
-                      <Droplets className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div className="text-left">
-                      <p className="text-xs font-bold uppercase tracking-wider text-brand">
-                        ChillPup Routine
-                      </p>
-                      <h3 className="text-base font-extrabold text-ink mt-0.5">
-                        Rain / Weather Potty Confidence
-                      </h3>
-                    </div>
-                  </div>
-                  <a
-                    href="#chillpup-routine"
-                    className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-hover"
-                  >
-                    View Routine
-                  </a>
-                </div>
-
-                <p className="text-base leading-7 text-ink-muted lg:text-[17px] lg:leading-8">
-                  A dog slowing down or hesitating before going outside in bad weather is a common hurdle for many owners. While a rainy-day delay is usually normal, it can sometimes overlap with health changes. For dogs who seem otherwise well but dislike wet-weather potty breaks, ChillPup’s <strong>Rain / Weather Potty Confidence</strong> routine gives you a short way to plan one easier attempt without forcing or punishment.
-                </p>
-
-                <div className="rounded-2xl border border-brand/20 bg-brand-soft/40 p-5 text-sm leading-6 text-ink">
-                  <strong>Quick answer:</strong> If your dog will not pee in the rain but seems otherwise well, use a short, sheltered potty attempt close to the door. If your dog strains, cannot urinate, seems painful, or has repeated unexplained accidents, contact your veterinarian.
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,720px)_320px] lg:justify-center lg:gap-12 lg:px-8 lg:py-16">
+          <div className="frame guide-body">
             <div className="space-y-14 lg:space-y-16">
               <section aria-labelledby="weather-check">
-                <div className="rounded-[28px] border border-amber-500/30 bg-surface-raised p-6 sm:p-8">
+                <div className="guide-safety">
                   <div className="flex items-start gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
                       <ShieldAlert className="h-6 w-6" aria-hidden="true" />
@@ -325,7 +276,7 @@ export default function RainPottyConfidenceArticle() {
 
                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:hidden">
                   {rainReasons.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <div key={item.title} className="guide-row">
                       <h3 className="text-base font-extrabold text-ink">{item.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">{item.text}</p>
                     </div>
@@ -349,7 +300,7 @@ export default function RainPottyConfidenceArticle() {
 
                 <div className="mt-6 space-y-4 lg:hidden">
                   {avoidItems.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <div key={item.title} className="guide-row">
                       <h3 className="text-base font-extrabold text-ink">{item.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">{item.text}</p>
                     </div>
@@ -376,7 +327,7 @@ export default function RainPottyConfidenceArticle() {
 
                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:hidden">
                   {rainyPlan.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm">
+                    <div key={item.title} className="guide-row">
                       <h3 className="text-base font-extrabold text-ink">{item.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-ink-muted">{item.text}</p>
                     </div>
@@ -396,7 +347,7 @@ export default function RainPottyConfidenceArticle() {
               </section>
 
               <ArticlePhoto
-                src="/assets/walk-day/chillpup-walk-day-sniffing.jpg"
+                src="/media/guides/chillpup-walk-day-sniffing.webp"
                 alt="A dog sniffing grass during a short outdoor potty attempt"
                 caption="For weather-sensitive dogs, the first goal may simply be a brief, low-pressure attempt."
                 aspect="wide"
@@ -438,7 +389,7 @@ export default function RainPottyConfidenceArticle() {
                   Which ChillPup Routine Fits Your Situation?
                 </h2>
 
-                <div className="mt-6 overflow-hidden rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 overflow-hidden guide-panel">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead className="bg-surface-muted text-ink">
                       <tr>
@@ -477,7 +428,7 @@ export default function RainPottyConfidenceArticle() {
                 <h2 id="faq" className="text-3xl font-extrabold text-ink">
                   Frequently Asked Questions
                 </h2>
-                <div className="mt-6 divide-y divide-border rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 divide-y divide-border guide-panel">
                   <FaqItem title="Is it normal for dogs to avoid peeing in the rain?">
                     <p>Yes. Many dogs dislike the physical sensation of wet grass on their belly, cold pavement on their paws, or the loud noise and wind that come with a storm.</p>
                   </FaqItem>

@@ -53,7 +53,7 @@ function getInitialTheme(): "light" | "dark" {
   return getSystemTheme();
 }
 
-export function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle({ className = "", lang = "en" }: { className?: string; lang?: "en" | "pl" }) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [mounted, setMounted] = useState(false);
 
@@ -122,9 +122,9 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 
   const actionLabel = mounted
     ? theme === "dark"
-      ? "Switch to light theme"
-      : "Switch to dark theme"
-    : "Toggle theme";
+      ? (lang === "pl" ? "Włącz jasny motyw" : "Switch to light theme")
+      : (lang === "pl" ? "Włącz ciemny motyw" : "Switch to dark theme")
+    : (lang === "pl" ? "Zmień motyw" : "Toggle theme");
 
   return (
     <button

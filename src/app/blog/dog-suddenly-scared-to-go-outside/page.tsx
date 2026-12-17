@@ -1,10 +1,10 @@
+import { GuideHeader } from "@/components/editorial/GuideHeader";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
   CheckCircle2,
-  Compass,
   ExternalLink,
   Footprints,
   ShieldAlert,
@@ -112,6 +112,8 @@ const sectionNavItems = [
   { href: "#what-not-to-do", label: "What not to do" },
   { href: "#start-smaller", label: "How to approach the next outing" },
   { href: "#professional-help", label: "When to get professional help" },
+  { href: "#faq", label: "Questions" },
+  { href: "#sources", label: "Sources" },
 ];
 
 const urgentSigns = [
@@ -382,73 +384,13 @@ export default function OutdoorConfidenceResetArticle() {
       />
       <Header activeItem="Blog" />
 
-      <main className="theme-chillpup min-h-screen bg-canvas text-ink">
+      <main className="theme-chillpup guide-reader">
         <article>
-          <section className="border-b border-border py-10 sm:py-14">
-            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-left">
-              <nav
-                aria-label="Breadcrumb"
-                className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-ink-muted"
-              >
-                <a href="/" className="hover:text-ink transition">
-                  Home
-                </a>
-                <span aria-hidden="true">/</span>
-                <a href="/chillpup/" className="hover:text-ink transition">
-                  ChillPup
-                </a>
-                <span aria-hidden="true">/</span>
-                <a
-                  href="/chillpup/guides/"
-                  className="hover:text-brand font-semibold transition"
-                >
-                  Guides
-                </a>
-              </nav>
-
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand shadow-sm">
-                <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                Dog Walking &amp; Outdoor Fear
-              </div>
-
-              <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
-                {ARTICLE_TITLE}
-              </h1>
-
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
-                <span>
-                  By{" "}
-                  <a
-                    href="/about/"
-                    className="font-semibold text-ink hover:text-brand hover:underline"
-                  >
-                    KF Software
-                  </a>{" "}
-                  (ChillPup editorial guide)
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  Published <time dateTime={DATE_PUBLISHED}>July 6, 2026</time>
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  Updated <time dateTime={DATE_MODIFIED}>November 24, 2026</time>
-                </span>
-              </div>
-
-              <div className="mt-6 rounded-2xl border border-brand/25 bg-brand-soft/45 p-5 text-sm leading-6 text-ink sm:text-[15px] sm:leading-7">
-                <strong className="font-bold text-ink">Quick answer:</strong> A
-                sudden refusal to go outside can stem from pain, illness, sensory
-                changes, or a stressful outdoor event, so rule out health and
-                route hazards before assuming it is a training issue. Avoid
-                dragging, scolding, or forcing your dog through their usual walk,
-                as force and flooding can heighten fear and avoidance. If your
-                dog seems otherwise well, keep the next outing brief,
-                low-pressure, and at their pace, and end the attempt before signs
-                of distress build.
-              </div>
-
-              <div
+          <GuideHeader
+            slug="dog-suddenly-scared-to-go-outside"
+            photo={{ src: "/media/guides/chillpup-door-sitting.webp", alt: "A small dog sitting near the door on a leash before going outside" }}
+            links={sectionNavItems}
+            notice={<div
                 role="note"
                 aria-label="Veterinary safety notice"
                 className="mt-4 flex items-start gap-3 rounded-2xl border border-amber-500/35 bg-surface-raised p-4 text-sm leading-6 text-ink-muted"
@@ -472,44 +414,23 @@ export default function OutdoorConfidenceResetArticle() {
                   </a>
                   .
                 </p>
-              </div>
+              </div>}
+          >
+            A
+                sudden refusal to go outside can stem from pain, illness, sensory
+                changes, or a stressful outdoor event, so rule out health and
+                route hazards before assuming it is a training issue. Avoid
+                dragging, scolding, or forcing your dog through their usual walk,
+                as force and flooding can heighten fear and avoidance. If your
+                dog seems otherwise well, keep the next outing brief,
+                low-pressure, and at their pace, and end the attempt before signs
+                of distress build.
+          </GuideHeader>
 
-              <nav
-                aria-label="On this page"
-                className="mt-5 rounded-2xl border border-border bg-surface p-4"
-              >
-                <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
-                  In this guide
-                </p>
-                <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                  {sectionNavItems.map((item) => (
-                    <li key={item.href}>
-                      <a
-                        href={item.href}
-                        className="font-medium text-brand hover:underline"
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-
-              <ArticlePhoto
-                src="/assets/door/chillpup-door-sitting.jpg"
-                alt="A small dog sitting near the door on a leash before going outside"
-                priority={true}
-                variant="heroCompactPortrait"
-                frameClassName="dark:border-border dark:bg-surface"
-                className="mt-6"
-              />
-            </div>
-          </section>
-
-          <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,720px)_320px] lg:justify-center lg:gap-12 lg:px-8 lg:py-16">
+          <div className="frame guide-body">
             <div className="min-w-0 space-y-14 lg:space-y-16">
               <section aria-labelledby="health-safety">
-                <div className="rounded-[28px] border border-amber-500/30 bg-surface-raised p-6 sm:p-8">
+                <div className="guide-safety">
                   <div className="flex items-start gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
                       <ShieldAlert className="h-6 w-6" aria-hidden="true" />
@@ -630,7 +551,7 @@ export default function OutdoorConfidenceResetArticle() {
                   {avoidanceReasons.map((item) => (
                     <div
                       key={item.title}
-                      className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm"
+                      className="guide-row"
                     >
                       <h3 className="text-base font-extrabold text-ink">
                         {item.title}
@@ -698,7 +619,7 @@ export default function OutdoorConfidenceResetArticle() {
               </section>
 
               <ArticlePhoto
-                src="/assets/walk-day/chillpup-walk-day-sniffing.jpg"
+                src="/media/guides/chillpup-walk-day-sniffing.webp"
                 alt="A dog calmly sniffing grass during a short outdoor walk"
                 caption="Short, familiar outdoor moments can be enough at first."
                 aspect="wide"
@@ -718,7 +639,7 @@ export default function OutdoorConfidenceResetArticle() {
                   {avoidItems.map((item) => (
                     <div
                       key={item.title}
-                      className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm"
+                      className="guide-row"
                     >
                       <h3 className="text-base font-extrabold text-ink">
                         {item.title}
@@ -792,7 +713,7 @@ export default function OutdoorConfidenceResetArticle() {
                   {smallerSteps.map((step) => (
                     <div
                       key={step.title}
-                      className="rounded-2xl border border-border/70 bg-surface p-5 shadow-sm"
+                      className="guide-row"
                     >
                       <h3 className="text-base font-extrabold text-ink">
                         {step.title}
@@ -870,7 +791,7 @@ export default function OutdoorConfidenceResetArticle() {
               </section>
 
               <ArticlePhoto
-                src="/assets/walk-day/chillpup-walk-day-watching-up.jpg"
+                src="/media/guides/chillpup-walk-day-watching-up.webp"
                 alt="A dog looking up toward its owner during a walk"
                 caption="A check-in moment can be more useful than pushing forward."
                 aspect="portrait"
@@ -892,7 +813,7 @@ export default function OutdoorConfidenceResetArticle() {
                   context to an optional ChillPup routine or related guide.
                 </p>
 
-                <div className="mt-6 overflow-x-auto rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 overflow-x-auto guide-panel">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead className="bg-surface-muted text-ink">
                       <tr>
@@ -968,7 +889,7 @@ export default function OutdoorConfidenceResetArticle() {
                 >
                   Frequently Asked Questions
                 </h2>
-                <div className="mt-6 divide-y divide-border rounded-[24px] border border-border bg-surface shadow-sm">
+                <div className="mt-6 divide-y divide-border guide-panel">
                   {faqs.map((faq) => (
                     <FaqItem key={faq.question} title={faq.question}>
                       <p>{faq.answer}</p>
