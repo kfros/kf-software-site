@@ -43,6 +43,11 @@ export function GuideHeader({ slug, photo, links, children, notice }: GuideHeade
               <p>{children}</p>
             </div>
             {notice}
+            <p>
+              <a href={`https://chillpup.pet/?utm_source=kf-software.com&utm_medium=referral&utm_campaign=dog_guides&utm_content=${encodeURIComponent(slug)}#help`}>
+                Get step-by-step help for your dog on ChillPup
+              </a>
+            </p>
           </div>
           <Image
             className="guide-cover"
