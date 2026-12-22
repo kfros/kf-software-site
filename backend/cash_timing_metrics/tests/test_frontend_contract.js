@@ -362,6 +362,35 @@ function makeDomEnv(ls, ss, requests, opts = {}) {
   return { elements, win, doc, unmount };
 }
 
+function testInrDisplay() {
+  const { elements, unmount } = makeDomEnv(mkStorage(), mkStorage(), [], { metricsEnabled: false });
+  const payday = Engine.getTodayLocalIso(new Date(Date.now() + 5 * 86400000));
+
+  elements["currency"].value = "INR";
+  elements["balance"].value = "2200";
+  elements["next-payday"].value = payday;
+  elements["spending-allowance"].value = "300";
+  elements["buffer"].value = "200";
+
+  elements["add-bill-btn"].trigger("click");
+  const billRow = elements["bills-container"].children[0];
+  const billAmount = billRow.children[1].children[1];
+  const billDueDate = billRow.children[2].children[1];
+  billAmount.value = "1215";
+  billAmount.trigger("input");
+  billDueDate.value = payday;
+  billDueDate.trigger("input");
+
+  elements["calc-form"].trigger("submit");
+  assert.strictEqual(elements["result-amount"].textContent, "₹485.00");
+  assert.deepStrictEqual(
+    elements["breakdown-list"].children.map((row) => row.children[1].textContent),
+    ["₹2,200.00", "−₹1,215.00", "−₹300.00", "−₹200.00"]
+  );
+  assert.strictEqual(elements["result-bills-body"].children[0].children[2].textContent, "₹1,215.00");
+  unmount();
+}
+
 async function runDomAndPrivacyTests() {
   const ls = mkStorage();
   const ss = mkStorage();
@@ -672,6 +701,7 @@ async function runDomAndPrivacyTests() {
   }
 }
 
+testInrDisplay();
 runDomAndPrivacyTests().then(() => {
   console.log("All v3 frontend engine, PostHog EU telemetry, and shell contract tests passed!");
 }).catch((err) => {
