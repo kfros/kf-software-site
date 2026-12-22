@@ -11,7 +11,8 @@
     USD: { code: "USD", symbol: "$", minorUnit: 2 },
     EUR: { code: "EUR", symbol: "\u20AC", minorUnit: 2 },
     GBP: { code: "GBP", symbol: "\u00A3", minorUnit: 2 },
-    PLN: { code: "PLN", symbol: "PLN ", minorUnit: 2 }
+    PLN: { code: "PLN", symbol: "PLN ", minorUnit: 2 },
+    INR: { code: "INR", symbol: "\u20B9", minorUnit: 2 }
   };
 
   var MAX_ABS_MINOR = 100000000; // 1,000,000.00 currency units
@@ -186,7 +187,7 @@
       ? input.currency
       : null;
     if (!currency) {
-      errors.currency = "Select a supported currency (USD, EUR, GBP, or PLN).";
+      errors.currency = "Select a supported currency (USD, EUR, GBP, PLN, or INR).";
     }
 
     var asOfParsed = parseCalendarDate(input && input.asOf);
