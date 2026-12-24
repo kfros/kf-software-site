@@ -1,0 +1,108 @@
+.article {
+  max-width: 48rem;
+  padding-block: clamp(1.5rem, 4vw, 3rem) 4rem;
+}
+
+.opening {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgb(var(--border));
+}
+
+.article h1 {
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.article h2 {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  margin-bottom: 0.65rem;
+}
+
+.article p {
+  margin-block: 0.75rem;
+  line-height: 1.65;
+}
+
+.article a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.deck {
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+}
+
+.jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.article section {
+  margin-top: 2rem;
+  scroll-margin-top: 1rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 0.75rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table caption {
+  padding-bottom: 0.4rem;
+  color: rgb(var(--ink-muted));
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  padding: 0.6rem clamp(0.3rem, 1.4vw, 0.8rem);
+  border-bottom: 1px solid rgb(var(--border));
+  text-align: right;
+  line-height: 1.4;
+}
+
+.table th:first-child {
+  text-align: left;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+.table thead {
+  background: rgb(var(--surface-muted));
+}
+
+.amount {
+  white-space: nowrap;
+  font-weight: 650;
+}
+
+@media (max-width: 32rem) {
+  .table {
+    font-size: 0.875rem;
+  }
+}
+
+@media print {
+  .page > :not(main),
+  .article nav {
+    display: none;
+  }
+
+  .article {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    color: #000;
+  }
+
+  .table {
+    break-inside: avoid;
+  }
+}

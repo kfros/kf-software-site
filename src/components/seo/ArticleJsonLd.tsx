@@ -14,7 +14,7 @@ export interface ArticleJsonLdProps {
   title: string;
   description: string;
   url: string;
-  datePublished?: string;
+  datePublished?: string | null;
   dateModified?: string;
   authorType?: "Organization" | "Person";
   authorName?: string;
@@ -59,7 +59,7 @@ export function ArticleJsonLd({
     headline: title,
     description: description,
     url: url,
-    datePublished: datePublished,
+    datePublished: datePublished ?? undefined,
     dateModified: dateModified,
     author: authorSchema,
     publisher: {

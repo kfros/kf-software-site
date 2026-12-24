@@ -9,7 +9,7 @@ import { StoryList, formatDate } from "@/components/editorial/StoryList";
 import { editorialTracks, getArticlesByTrack, publishedArticles } from "./blog-posts";
 
 const title = "KF Software Blog";
-const description = "Read the ChillPup field guides on fireworks, wet weather and difficult walks.";
+const description = "Grocery budgeting articles and ChillPup guides for fireworks, wet weather and difficult walks.";
 export const metadata: Metadata = {
   title,
   description,
