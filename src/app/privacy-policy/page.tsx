@@ -4,17 +4,17 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactModal } from "../contact-modal";
 import { Shield } from "lucide-react";
-import { PageClarityTags } from "@/components/analytics/PageClarityTags";
+import { AnalyticsPreferences } from "@/components/analytics/AnalyticsPreferences";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — KF Software",
-  description: "Privacy Policy for applications developed by KYRYL FROSYNIAK Solutions.",
+  description: "How KF Software handles personal data on its website and in its applications.",
   alternates: {
     canonical: "https://kf-software.com/privacy-policy/",
   },
   openGraph: {
     title: "Privacy Policy — KF Software",
-    description: "Privacy Policy for applications developed by KYRYL FROSYNIAK Solutions.",
+    description: "How KF Software handles personal data on its website and in its applications.",
     url: "https://kf-software.com/privacy-policy/",
     type: "website",
   },
@@ -60,16 +60,76 @@ export default function PrivacyPolicy() {
     },
     {
       number: 7,
-      title: "Analytics and Session Recording",
-      content:
-        "Our general website pages use Microsoft Clarity to understand how visitors interact with our pages. Clarity collects interaction data, such as clicks, scrolls, page visits, browser/device specifications, and approximate usage behavior after you have given consent in the cookie banner. We do not load Microsoft Clarity or session recording on our financial calculator routes (/tools/payday-balance/ and /research/cash-timing/). On the Payday Balance Calculator (/tools/payday-balance/), all financial figures are processed locally in your browser and are never transmitted to us or any analytics provider. With your separate opt-in permission on that page, we send a random browser UUID, event timestamp, and broad traffic source label to PostHog Cloud EU (with client IP discard enabled, GeoIP disabled, and person profiles disabled). Direct HTTPS requests still expose ordinary network connection metadata such as IP addresses in transit. Usage events are kept in PostHog EU for three months. Older events are removed during monthly cleanup, so some may remain for about one additional month. The optional browser identifier expires separately after 90 days. Stopping usage measurement or clearing browser storage removes the local identifier immediately and stops new events, but does not automatically delete previously received server events; you may copy your usage reference (browser UUID) before closing the tab and email contact@kf-software.com to request deletion.",
+      title: "Website Analytics and Session Recording",
+      content: (
+        <>
+          <p>
+            We use Microsoft Clarity on some pages to understand how visitors use the site. We load
+            it only after you allow analytics. Microsoft may use analytics cookies and collect
+            information about clicks, scrolling, page visits, your browser and device to provide
+            session recordings and usage reports. We keep Clarity off this policy page, our
+            portfolio demos and our financial calculator pages.
+          </p>
+          <p>
+            Use Analytics settings in the footer to change your choice for this browser. Turning
+            Clarity off stops future collection from this site and clears the Clarity cookies set by
+            this site.
+          </p>
+          <AnalyticsPreferences />
+          <p>
+            All financial figures in the Payday Balance Calculator stay on your device. If you turn
+            on usage measurement in the calculator, we send a random browser UUID, event timestamp
+            and broad traffic source to PostHog Cloud EU. We discard client IP addresses in PostHog
+            and keep GeoIP and person profiles disabled. Direct HTTPS requests still expose
+            connection metadata such as IP addresses in transit.
+          </p>
+          <p>
+            We keep usage events in PostHog EU for three months. We remove older events during
+            monthly cleanup, so some may remain for about one additional month. The optional
+            browser identifier expires after 90 days. To stop sending new events and remove your
+            local identifier, turn off usage measurement in the calculator or clear browser
+            storage. To request deletion of events already received, copy your usage reference
+            (browser UUID) before turning off measurement and send it to{" "}
+            <a className="text-link" href="mailto:contact@kf-software.com">contact@kf-software.com</a>.
+          </p>
+        </>
+      ),
+    },
+    {
+      number: 8,
+      title: "Google AdSense and Advertising Choices",
+      content: (
+        <>
+          <p>
+            If we enable Google AdSense, Google and other companies that help serve ads may
+            receive the address of the page you visit, your IP address and browser or device
+            identifiers. They may also place or read cookies or use web beacons on pages that show
+            ads. They use this information to show and measure ads, identify invalid traffic and,
+            when your choices allow it, personalize ads.
+          </p>
+          <p>
+            Where consent is required, we will ask for your choice before using cookies or other
+            storage that requires consent or processing personal data for personalized ads. You
+            can refuse and later change or withdraw advertising consent through the advertising
+            privacy settings when ads are enabled. These choices are separate from Microsoft
+            Clarity and usage measurement in the calculator.
+          </p>
+          <p>
+            <a
+              className="text-link"
+              href="https://policies.google.com/technologies/partner-sites?hl=en"
+            >
+              How Google uses data from sites and apps that use its services
+            </a>
+          </p>
+        </>
+      ),
     },
   ];
 
   return (
     <>
-      <PageClarityTags siteSection="legal" product="kf_software" pageType="legal" />
-            <Header />
+      <Header />
       <main className="bg-canvas min-h-screen py-12 px-4 sm:py-20 sm:px-6 text-ink">
         <article className="mx-auto max-w-[900px] bg-surface rounded-2xl border border-border p-6 sm:p-10 shadow-xs">
           <div className="flex items-center gap-3 mb-6 text-brand">
@@ -77,32 +137,35 @@ export default function PrivacyPolicy() {
             <span className="font-mono text-xs font-bold uppercase tracking-wider">LEGAL AGREEMENT</span>
           </div>
 
-                  <h1 className="text-4xl font-extrabold text-ink leading-tight mb-3 sm:text-5xl">
-                    Privacy Policy
-                  </h1>
-                  <p className="text-sm text-ink-muted mb-8 font-medium">Last updated 18.11.2026</p>
+          <h1 className="text-4xl font-extrabold text-ink leading-tight mb-3 sm:text-5xl">
+            Privacy Policy
+          </h1>
+          <p className="text-sm text-ink-muted mb-8 font-medium">
+            Last updated <time dateTime="2026-12-24">24 December 2026</time>
+          </p>
 
-                    <p className="text-[17px] leading-relaxed text-ink mb-10 pb-6 border-b border-border">
-                      This Privacy Policy explains how KYRYL FROSYNIAK Solutions processes personal data in connection with its applications and services.
-                    </p>
+          <p className="text-[17px] leading-relaxed text-ink mb-10 pb-6 border-b border-border">
+            This policy explains how KYRYL FROSYNIAK Solutions processes personal data on this
+            website and in its applications and services.
+          </p>
 
-                    <div className="space-y-10">
-                      {sections.map((section) => (
-                        <section key={section.number} className="scroll-mt-24">
-                            <h2 className="text-xl font-bold text-ink mb-4 sm:text-2xl flex gap-3">
-                              <span className="text-brand">{section.number}.</span>
-                              {section.title}
-                            </h2>
-                              <p className="text-base leading-[1.8] text-ink-muted">
-                                {section.content}
-                              </p>
-                            </section>
+          <div className="space-y-10">
+            {sections.map((section) => (
+              <section key={section.number} className="scroll-mt-24">
+                <h2 className="text-xl font-bold text-ink mb-4 sm:text-2xl flex gap-3">
+                  <span className="text-brand">{section.number}.</span>
+                  {section.title}
+                </h2>
+                <div className="space-y-4 text-base leading-[1.8] text-ink-muted">
+                  {typeof section.content === "string" ? <p>{section.content}</p> : section.content}
+                </div>
+              </section>
             ))}
-                          </div>
-                        </article>
+          </div>
+        </article>
       </main>
-                    <Footer />
-                    <ContactModal />
-                  </>
-                  );
+      <Footer />
+      <ContactModal />
+    </>
+  );
 }

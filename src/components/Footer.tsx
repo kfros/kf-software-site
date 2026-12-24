@@ -25,6 +25,7 @@ const groups = [
     links: [
       ["Business details", "/business-details/"],
       ["Privacy policy", "/privacy-policy/"],
+      ["Analytics settings", "/privacy-policy/#analytics-settings"],
       ["Terms of use", "/terms-of-use/"],
     ],
   },
