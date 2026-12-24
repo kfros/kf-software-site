@@ -1,12 +1,12 @@
 /**
- * Fail-closed route gate for financial routes and standalone portfolio demos that must never load
- * Microsoft Clarity, session replay, or the general Clarity consent banner.
+ * Keep Clarity and its consent prompt off standalone demos, financial pages and the privacy policy.
  */
 
-const ISOLATED_PREFIXES = [
+const CLARITY_EXCLUDED_PREFIXES = [
   "/tools/payday-balance",
   "/research/cash-timing",
   "/portfolio",
+  "/privacy-policy",
 ] as const;
 
 export function normalizeRoutePath(rawPath: string | null | undefined): string | null {
@@ -25,7 +25,7 @@ export function normalizeRoutePath(rawPath: string | null | undefined): string |
 /**
  * Returns true if the path is unknown/unset (fail-closed) or matches an isolated route.
  */
-export function isIsolatedFinancialRoute(
+export function isClarityExcludedRoute(
   nextPathname: string | null | undefined,
   windowPathname?: string | null | undefined
 ): boolean {
@@ -42,7 +42,7 @@ export function isIsolatedFinancialRoute(
     return true;
   }
 
-  for (const prefix of ISOLATED_PREFIXES) {
+  for (const prefix of CLARITY_EXCLUDED_PREFIXES) {
     if (
       normNext === prefix ||
       normNext.startsWith(prefix + "/") ||

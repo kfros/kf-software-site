@@ -5,7 +5,7 @@ import {
   setClarityTag,
   CLARITY_TAGS,
 } from "@/lib/clarity";
-import { getConsentDecision } from "./analyticsConsent";
+import { getConsentDecision, subscribeToConsentChanges } from "./analyticsConsent";
 
 interface PageClarityTagsProps {
   siteSection: string;
@@ -40,21 +40,8 @@ export function PageClarityTags({
       }
     }
 
-    // Apply immediately if consent was already granted
     applyTags();
-
-    // Listen for consent decision change if user accepts on banner
-    function handleConsentChange(e: Event) {
-      const customEvent = e as CustomEvent<string>;
-      if (customEvent.detail === "accepted") {
-        applyTags();
-      }
-    }
-
-    window.addEventListener("kf_consent_change", handleConsentChange);
-    return () => {
-      window.removeEventListener("kf_consent_change", handleConsentChange);
-    };
+    return subscribeToConsentChanges(applyTags);
   }, [
     siteSection,
     product,

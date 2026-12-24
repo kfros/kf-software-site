@@ -2,57 +2,63 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { getConsentDecision } from "./analyticsConsent";
-import { isIsolatedFinancialRoute } from "./routeGate";
+import { useEffect, useRef, useState } from "react";
+import { getConsentDecision, subscribeToConsentChanges } from "./analyticsConsent";
+import { isClarityExcludedRoute } from "./routeGate";
 import { trackClarityEvent } from "@/lib/clarity";
 
 export function MicrosoftClarity() {
   const projectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
   const pathname = usePathname();
-  const [allowedOnRoute, setAllowedOnRoute] = useState(false);
+  const [loadScript, setLoadScript] = useState(false);
+  const started = useRef(false);
 
   useEffect(() => {
-    if (!projectId) {
-      setAllowedOnRoute(false);
-      return;
-    }
+    if (!projectId) return;
 
-    // Fail-closed gate: never initialize or load Clarity on financial routes
-    if (isIsolatedFinancialRoute(pathname)) {
-      setAllowedOnRoute(false);
-      return;
-    }
-
-    setAllowedOnRoute(true);
-
-    // Initialize Clarity queue if not already present
-    window.clarity = window.clarity || function(...args) {
-      (window.clarity!.q = window.clarity!.q || []).push(args);
-    };
-
-    // Apply default consentv2 settings immediately before tag runs
-    const savedDecision = getConsentDecision();
-    if (savedDecision === "accepted") {
-      window.clarity("consentv2", {
-        ad_Storage: "denied",
-        analytics_Storage: "granted"
-      });
-    } else {
-      // Default to denied if decision is rejected or not yet made
-      window.clarity("consentv2", {
-        ad_Storage: "denied",
-        analytics_Storage: "denied"
-      });
-    }
-
-    // Set up global click tracking for key events
-    const handleDocumentClick = (event: MouseEvent) => {
-      if (isIsolatedFinancialRoute(window.location.pathname, window.location.pathname)) {
+    function syncClarity() {
+      const decision = getConsentDecision();
+      if (decision !== "accepted" || isClarityExcludedRoute(pathname)) {
+        if (started.current) {
+          setLoadScript(false);
+          try {
+            if (decision !== "accepted") {
+              window.clarity?.("consentv2", {
+                ad_Storage: "denied",
+                analytics_Storage: "denied",
+              });
+            }
+          } finally {
+            // Unloading the document stops the running tag, including its cookieless mode.
+            window.location.reload();
+          }
+        }
         return;
       }
-      const target = event.target as HTMLElement;
-      const anchor = target.closest("a");
+
+      if (started.current) return;
+      started.current = true;
+      window.clarity ??= function (...args) {
+        (window.clarity!.q ??= []).push(args);
+      };
+      window.clarity("consentv2", {
+        ad_Storage: "denied",
+        analytics_Storage: "granted",
+      });
+      setLoadScript(true);
+    }
+
+    syncClarity();
+    return subscribeToConsentChanges(syncClarity);
+  }, [projectId, pathname]);
+
+  useEffect(() => {
+    if (!loadScript) return;
+
+    const handleDocumentClick = (event: MouseEvent) => {
+      const path = window.location.pathname;
+      if (isClarityExcludedRoute(path, path)) return;
+      const anchor = event.target instanceof Element ? event.target.closest("a") : null;
       if (!anchor) return;
 
       const href = anchor.getAttribute("href");
@@ -92,25 +98,15 @@ export function MicrosoftClarity() {
     return () => {
       document.removeEventListener("click", handleDocumentClick);
     };
-  }, [projectId, pathname]);
+  }, [loadScript]);
 
-  if (!projectId || !allowedOnRoute || isIsolatedFinancialRoute(pathname)) {
-    return null;
-  }
-
-  const scriptCode = `
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window,document,"clarity","script","${projectId}");
-  `;
+  if (!projectId || !loadScript || isClarityExcludedRoute(pathname)) return null;
 
   return (
     <Script
       id="microsoft-clarity"
+      src={`https://www.clarity.ms/tag/${encodeURIComponent(projectId)}`}
       strategy="afterInteractive"
-      dangerouslySetInnerHTML={{ __html: scriptCode }}
     />
   );
 }

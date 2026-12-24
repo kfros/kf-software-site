@@ -2,31 +2,33 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { getConsentDecision, saveConsentDecision, ConsentDecision } from "./analyticsConsent";
-import { isIsolatedFinancialRoute } from "./routeGate";
+import {
+  type ConsentDecision,
+  getConsentDecision,
+  saveConsentDecision,
+  subscribeToConsentChanges,
+} from "./analyticsConsent";
+import { isClarityExcludedRoute } from "./routeGate";
 
 export function AnalyticsConsentBanner() {
   const pathname = usePathname();
   const [isVisible, setIsVisible] = useState(false);
+  const [saveError, setSaveError] = useState(false);
 
   useEffect(() => {
-    if (isIsolatedFinancialRoute(pathname)) {
-      setIsVisible(false);
-      return;
+    function syncBanner() {
+      setIsVisible(!isClarityExcludedRoute(pathname) && getConsentDecision() === undefined);
     }
-    // Check consent state on mount to avoid hydration mismatch
-    const decision = getConsentDecision();
-    if (decision === undefined) {
-      setIsVisible(true);
-    }
+
+    syncBanner();
+    return subscribeToConsentChanges(syncBanner);
   }, [pathname]);
 
   const handleDecision = (decision: ConsentDecision) => {
-    saveConsentDecision(decision);
-    setIsVisible(false);
+    setSaveError(!saveConsentDecision(decision));
   };
 
-  if (!isVisible || isIsolatedFinancialRoute(pathname)) {
+  if (!isVisible || isClarityExcludedRoute(pathname)) {
     return null;
   }
 
@@ -45,6 +47,11 @@ export function AnalyticsConsentBanner() {
           {pl ? "Polityka prywatności (EN)" : "Privacy policy"}
         </a>
       </p>
+      {saveError && (
+        <p role="status">
+          {pl ? "Nie udało się zapisać ustawienia." : "Your browser couldn't save your choice."}
+        </p>
+      )}
       <div>
         <button type="button" onClick={() => handleDecision("rejected")}>
           {pl ? "Odrzuć" : "Reject analytics"}
