@@ -56,6 +56,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://kf-software.com/",
   },
+  other: {
+    "google-adsense-account": "ca-pub-8472518215240890",
+  },
   openGraph: {
     title: "KF Software — Data tools, .NET development and apps",
     description: heroContent.subheading,
