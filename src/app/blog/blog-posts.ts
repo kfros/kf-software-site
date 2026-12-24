@@ -1,4 +1,5 @@
 export type EditorialTrackId =
+  | "household-budgeting"
   | "engineering-notes"
   | "product-build-notes"
   | "market-discovery"
@@ -14,6 +15,13 @@ export interface EditorialTrack {
 }
 
 export const editorialTracks: EditorialTrack[] = [
+  {
+    id: "household-budgeting",
+    label: "Household Budgeting",
+    description: "Grocery costs and other household spending estimates.",
+    accent: "brand",
+    anchorId: "household-budgeting",
+  },
   {
     id: "engineering-notes",
     label: "Engineering Notes",
@@ -96,7 +104,23 @@ export interface ArticleRecord {
 
 export type BlogPost = ArticleRecord;
 
+export const australianSchoolLunchArticle: ArticleRecord = {
+  slug: "school-lunch-box-cost-australia-2027",
+  href: "/blog/school-lunch-box-cost-australia-2027/",
+  title: "School lunch box costs for Australia's first week back in 2027",
+  description:
+    "See what to buy for two or three school days, what the groceries cost at checkout and what is left. Based on prices at ALDI Glenmore Park, NSW.",
+  track: "household-budgeting",
+  status: "published",
+  datePublished: "",
+  dateModified: "2026-12-24",
+  authorKind: "organization",
+  authorName: "KF Software",
+  tags: ["School Lunch Boxes", "Grocery Budget", "Australia"],
+};
+
 const rawArticles: ArticleRecord[] = [
+  australianSchoolLunchArticle,
   {
     slug: "dog-suddenly-scared-to-go-outside",
     href: "/blog/dog-suddenly-scared-to-go-outside/",

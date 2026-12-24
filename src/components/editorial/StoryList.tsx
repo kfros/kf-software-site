@@ -16,7 +16,7 @@ export function StoryList({ articles }: { articles: ArticleRecord[] }) {
       {articles.map((article) => (
         <li key={article.slug}>
           <div className="story-meta">
-            <span>{article.category}</span>
+            {article.category && <span>{article.category}</span>}
             <time dateTime={article.dateModified}>{formatDate(article.dateModified)}</time>
           </div>
           <div>
