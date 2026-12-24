@@ -148,15 +148,15 @@ export default function SchoolLunchBoxCostPage() {
               Prices checked <time dateTime={pricesChecked}>24 December 2026</time>
             </p>
             <p className={styles.deck}>
-              Buying the full packs for this lunch costs <strong>{dollars(oneChildTwoDays.checkout)}</strong> for
-              one child over two or three days, or two children over two days. For two children
-              over three days, the larger yoghurt tub brings the checkout total to{" "}
+              At the ALDI prices below, <strong>{dollars(oneChildTwoDays.checkout)}</strong> buys
+              enough for one child for two or three days, or two children for two days. For two
+              children over three days, the larger tub of yoghurt brings the total to{" "}
               <strong>{dollars(twoChildrenThreeDays.checkout)}</strong>.
             </p>
             <p>
-              Each lunch has a cheese sandwich, apple and plain yoghurt. For one child over two
-              days, about <strong>{dollars(oneChildTwoDays.used)}</strong> of the shop goes into the
-              lunch boxes. The rest is available for other meals.
+              Pack a cheese sandwich, an apple and plain yoghurt for each lunch. Two lunches use
+              about <strong>{dollars(oneChildTwoDays.used)}</strong> worth of food, with some of each
+              item left for other meals.
             </p>
             <nav className={styles.jumps} aria-label="In this article">
               <a href="#shopping-list">Shopping list</a>
@@ -165,15 +165,15 @@ export default function SchoolLunchBoxCostPage() {
           </header>
 
           <section aria-labelledby="short-week-costs">
-            <h2 id="short-week-costs">What you pay and what you pack</h2>
+            <h2 id="short-week-costs">Checkout total and cost of portions</h2>
             <table className={styles.table}>
               <caption>Cost in Australian dollars when you buy all four items</caption>
               <thead>
                 <tr>
-                  <th scope="col">Who and how long</th>
+                  <th scope="col">Children and days</th>
                   <th scope="col">Lunches</th>
                   <th scope="col">At checkout</th>
-                  <th scope="col">Food used</th>
+                  <th scope="col">Cost of portions</th>
                 </tr>
               </thead>
               <tbody>
@@ -188,20 +188,21 @@ export default function SchoolLunchBoxCostPage() {
               </tbody>
             </table>
             <p>
-              The checkout total covers full packs of bread, cheese, apples and yoghurt. For the
-              food-used column, I divided each price by its pack weight, multiplied by the amount
-              packed and rounded the total to the nearest cent. Add any spreads, lunch boxes or
-              delivery costs when you plan your own shop.
+              The checkout total includes full packs of bread, cheese, apples and yoghurt. To
+              work out the cost of the portions, I divided each pack price by its weight and
+              multiplied by how many grams went into the lunches. Then I added up the costs and
+              rounded the total to the nearest cent. Allow extra for spreads, containers or delivery
+              if you need them.
             </p>
           </section>
 
           <section id="shopping-list" aria-labelledby="shopping-list-heading">
             <h2 id="shopping-list-heading">The shopping list</h2>
             <p>
-              These were the prices on ALDI’s online product pages with Glenmore Park, NSW 2745,
-              selected on 24 December 2026. Check your store’s prices before the January or
-              February shop. Buy one pack of each of the first three items and pick one yoghurt
-              size.
+              I checked these prices on ALDI’s website on 24 December 2026 with Glenmore Park,
+              NSW 2745, selected as the store. Check your local prices before you shop in January
+              or February. Buy one pack each of bread, cheese and apples, then choose a tub of
+              yoghurt.
             </p>
             <table className={styles.table}>
               <caption>ALDI pack sizes and prices, in Australian dollars</caption>
@@ -223,20 +224,20 @@ export default function SchoolLunchBoxCostPage() {
               </tbody>
             </table>
             <p>
-              For each lunch, set aside about two slices of bread (65 g), 25 g of cheese, a
-              120 g apple portion weighed before trimming and 100 g of yoghurt. The NSW Food
-              Authority recommends packing an ice brick or frozen drink bottle next to perishable
-              items such as cheese and yoghurt. <a href="https://www.foodauthority.nsw.gov.au/consumer/food-risk-you/kids-lunch-boxes">NSW lunch box guidance</a>
+              For each lunch, use about two slices of bread (65 g) and 25 g of cheese for the
+              sandwich. Add 120 g of apple (weighed before trimming) and 100 g of yoghurt. The NSW
+              Food Authority recommends packing an ice brick or frozen drink bottle next to
+              perishable items such as cheese and yoghurt. <a href="https://www.foodauthority.nsw.gov.au/consumer/food-risk-you/kids-lunch-boxes">NSW lunch box guidance</a>
             </p>
             <p>
-              The 500 g tub covers five 100 g servings. For six lunches, the 1 kg tub costs{" "}
-              {dollars(largeYoghurt.priceCents)}. Two 500 g tubs cost{" "}
-              {dollars(2 * smallYoghurt.priceCents)} at the prices above.
+              The 500 g tub gives you five 100 g servings. For six lunches, a 1 kg tub costs{" "}
+              {dollars(largeYoghurt.priceCents)} at these prices. Two 500 g tubs come to{" "}
+              {dollars(2 * smallYoghurt.priceCents)}.
             </p>
           </section>
 
           <section aria-labelledby="food-left">
-            <h2 id="food-left">What you have left after Friday</h2>
+            <h2 id="food-left">What’s left after Friday</h2>
             <table className={styles.table}>
               <caption>Food left from the packs above, in grams</caption>
               <thead>
@@ -258,25 +259,25 @@ export default function SchoolLunchBoxCostPage() {
               </tbody>
             </table>
             <p>
-              Check your fridge and freezer before shopping. If you already have enough bread for
-              this week, take {dollars(sandwichAndFruit[0].priceCents)} off the checkout total.
-              If the groceries need to fit your spending before payday, use that revised checkout
-              total in the <a href="/tools/payday-balance/">Payday Balance Calculator</a>.
+              Check the fridge and freezer before you shop. If you already have enough bread for
+              the week, take {dollars(sandwichAndFruit[0].priceCents)} off the bill. If you’re
+              working out what you can spend before payday, use the new total in the{" "}
+              <a href="/tools/payday-balance/">Payday Balance Calculator</a>.
             </p>
           </section>
 
           <section id="school-dates" aria-labelledby="school-dates-heading">
-            <h2 id="school-dates-heading">First week back in 2027</h2>
+            <h2 id="school-dates-heading">When school starts in 2027</h2>
             <p>
-              These government school calendars show why some families are packing just two or
-              three lunches. Check your own school’s first day before deciding how many lunches to pack.
+              A Wednesday or Thursday start leaves two or three school days that week. Check
+              your school’s first day for students before you decide how many lunches to pack.
             </p>
             <table className={styles.table}>
               <caption>School days up to and including the first Friday</caption>
               <thead>
                 <tr>
                   <th scope="col">Government schools</th>
-                  <th scope="col">Student start</th>
+                  <th scope="col">First day for students</th>
                   <th scope="col">Days</th>
                 </tr>
               </thead>
